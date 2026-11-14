@@ -5,3 +5,4 @@ __pycache__/
 *.log
 results/quick_run/
 .DS_Store
+*.egg-info/
