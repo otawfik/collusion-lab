@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "collusion-lab"
+version = "0.1.0"
+description = "Q-learning pricing agents in a repeated Bertrand game: replication and extensions of Calvano et al. (2020)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0", "numba>=0.60", "scipy>=1.13", "pandas>=2.2",
+    "matplotlib>=3.9", "scikit-learn>=1.5", "torch>=2.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
