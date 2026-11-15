@@ -28,7 +28,7 @@ class DQNConfig:
     periods: int = 200_000
     beta: float = 3e-5            # epsilon_t = exp(-beta t)
     delta: float = 0.95
-    hidden: int = 64
+    hidden: int = 32
     lr: float = 5e-4
     batch: int = 32
     buffer: int = 20_000
@@ -36,7 +36,7 @@ class DQNConfig:
     warmup: int = 500
     memory: int = 1               # 0: constant input, the network cannot see past prices
     checkpoints: int = 20
-    threads: int = 4
+    threads: int = 2
 
 
 class BatchedMLP:
