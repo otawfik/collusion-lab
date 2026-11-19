@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install (CPU-only PyTorch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[dev]"
+      - name: Unit tests
+        run: pytest -q
+      - name: Quick reproduction
+        run: python -m lab.reproduce --quick --out results/quick_run
+      - name: Compare with committed quick results
+        run: python -m lab.check results/quick_run results/quick
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quick-run
+          path: results/quick_run

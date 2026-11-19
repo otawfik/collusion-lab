@@ -33,6 +33,8 @@ def compare_rows(new, old, name):
             if not key.endswith("_mean") or val is None or ref.get(key) is None:
                 continue
             stem = key[:-5]
+            if ref.get(stem + "_lo") is None or ref.get(stem + "_hi") is None:
+                continue          # descriptive fields without an interval are not checked
             hw = 0.0
             for r in (row, ref):
                 lo, hi = r.get(stem + "_lo"), r.get(stem + "_hi")

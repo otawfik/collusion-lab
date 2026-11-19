@@ -1,0 +1,15 @@
+{
+ "seconds": {
+  "replication": 8.1,
+  "nfirms": 10.7,
+  "asymmetry": 2.9,
+  "shock": 7.2,
+  "policy": 11.8,
+  "dqn": 26.5,
+  "detector": 125.8
+ },
+ "quick": true,
+ "python": "3.12.16",
+ "machine": "arm64",
+ "system": "Darwin"
+}
