@@ -1,0 +1,307 @@
+{
+ "experiment": "asymmetry",
+ "rows": [
+  {
+   "label": "c2=1",
+   "n_sessions": 300,
+   "delta_mean": 0.853384,
+   "delta_lo": 0.840189,
+   "delta_hi": 0.866271,
+   "price_mean": 1.799078,
+   "cs_mean": 0.429041,
+   "cs_lo": 0.422394,
+   "cs_hi": 0.43567,
+   "cs_vs_nash_pct_mean": -40.002501,
+   "cs_vs_nash_pct_lo": -40.93193,
+   "cs_vs_nash_pct_hi": -39.075397,
+   "cycle_share": 0.403333,
+   "deviation_share": 0.993333,
+   "punished_mean": 0.93,
+   "punished_lo": 0.9,
+   "punished_hi": 0.956667,
+   "unprofitable_mean": 0.95,
+   "unprofitable_lo": 0.923333,
+   "unprofitable_hi": 0.973333,
+   "returned_mean": 0.993333,
+   "returned_lo": 0.983333,
+   "returned_hi": 1.0,
+   "converged_share": 1.0,
+   "periods_mean": 1851900.69,
+   "wall_seconds": 108.02,
+   "c2": 1.0,
+   "nash_share_efficient": 0.5,
+   "profit_vs_nash_pct_high_cost_mean": 43.524458,
+   "profit_vs_nash_pct_high_cost_lo": 42.5451,
+   "profit_vs_nash_pct_high_cost_hi": 44.530878,
+   "price_high_cost": 1.799953,
+   "profit_vs_nash_pct_low_cost_mean": 44.187686,
+   "profit_vs_nash_pct_low_cost_lo": 43.170389,
+   "profit_vs_nash_pct_low_cost_hi": 45.186523,
+   "price_low_cost": 1.798203
+  },
+  {
+   "label": "c2=0.875",
+   "n_sessions": 300,
+   "delta_mean": 0.814213,
+   "delta_lo": 0.799843,
+   "delta_hi": 0.828297,
+   "price_mean": 1.764839,
+   "cs_mean": 0.459822,
+   "cs_lo": 0.45113,
+   "cs_hi": 0.468474,
+   "cs_vs_nash_pct_mean": -40.094983,
+   "cs_vs_nash_pct_lo": -41.227337,
+   "cs_vs_nash_pct_hi": -38.967824,
+   "cycle_share": 0.333333,
+   "deviation_share": 0.976667,
+   "punished_mean": 0.896667,
+   "punished_lo": 0.86,
+   "punished_hi": 0.93,
+   "unprofitable_mean": 0.926667,
+   "unprofitable_lo": 0.896667,
+   "unprofitable_hi": 0.956667,
+   "returned_mean": 0.976667,
+   "returned_lo": 0.956667,
+   "returned_hi": 0.993333,
+   "converged_share": 1.0,
+   "periods_mean": 1895949.556667,
+   "wall_seconds": 101.17,
+   "c2": 0.875,
+   "nash_share_efficient": 0.545347,
+   "profit_vs_nash_pct_high_cost_mean": 55.643678,
+   "profit_vs_nash_pct_high_cost_lo": 54.21121,
+   "profit_vs_nash_pct_high_cost_hi": 57.079533,
+   "price_high_cost": 1.781355,
+   "profit_vs_nash_pct_low_cost_mean": 40.202384,
+   "profit_vs_nash_pct_low_cost_lo": 39.07077,
+   "profit_vs_nash_pct_low_cost_hi": 41.345917,
+   "price_low_cost": 1.748322
+  },
+  {
+   "label": "c2=0.75",
+   "n_sessions": 300,
+   "delta_mean": 0.783409,
+   "delta_lo": 0.769316,
+   "delta_hi": 0.797131,
+   "price_mean": 1.738872,
+   "cs_mean": 0.484039,
+   "cs_lo": 0.47469,
+   "cs_hi": 0.493314,
+   "cs_vs_nash_pct_mean": -40.762653,
+   "cs_vs_nash_pct_lo": -41.906846,
+   "cs_vs_nash_pct_hi": -39.627563,
+   "cycle_share": 0.33,
+   "deviation_share": 0.976667,
+   "punished_mean": 0.83,
+   "punished_lo": 0.786667,
+   "punished_hi": 0.87,
+   "unprofitable_mean": 0.906667,
+   "unprofitable_lo": 0.873333,
+   "unprofitable_hi": 0.936667,
+   "returned_mean": 0.976667,
+   "returned_lo": 0.956667,
+   "returned_hi": 0.993333,
+   "converged_share": 1.0,
+   "periods_mean": 1900018.66,
+   "wall_seconds": 104.77,
+   "c2": 0.75,
+   "nash_share_efficient": 0.587888,
+   "profit_vs_nash_pct_high_cost_mean": 68.978792,
+   "profit_vs_nash_pct_high_cost_lo": 67.03063,
+   "profit_vs_nash_pct_high_cost_hi": 70.866285,
+   "price_high_cost": 1.772239,
+   "profit_vs_nash_pct_low_cost_mean": 37.642584,
+   "profit_vs_nash_pct_low_cost_lo": 36.63491,
+   "profit_vs_nash_pct_low_cost_hi": 38.668716,
+   "price_low_cost": 1.705505
+  },
+  {
+   "label": "c2=0.5",
+   "n_sessions": 300,
+   "delta_mean": 0.725995,
+   "delta_lo": 0.71148,
+   "delta_hi": 0.739887,
+   "price_mean": 1.69805,
+   "cs_mean": 0.526089,
+   "cs_lo": 0.515849,
+   "cs_hi": 0.536664,
+   "cs_vs_nash_pct_mean": -41.929043,
+   "cs_vs_nash_pct_lo": -43.059407,
+   "cs_vs_nash_pct_hi": -40.761779,
+   "cycle_share": 0.263333,
+   "deviation_share": 0.98,
+   "punished_mean": 0.886667,
+   "punished_lo": 0.85,
+   "punished_hi": 0.923333,
+   "unprofitable_mean": 0.94,
+   "unprofitable_lo": 0.913333,
+   "unprofitable_hi": 0.963333,
+   "returned_mean": 0.98,
+   "returned_lo": 0.963333,
+   "returned_hi": 0.993333,
+   "converged_share": 1.0,
+   "periods_mean": 1856730.996667,
+   "wall_seconds": 108.12,
+   "c2": 0.5,
+   "nash_share_efficient": 0.662447,
+   "profit_vs_nash_pct_high_cost_mean": 95.642684,
+   "profit_vs_nash_pct_high_cost_lo": 92.796472,
+   "profit_vs_nash_pct_high_cost_hi": 98.37829,
+   "price_high_cost": 1.766922,
+   "profit_vs_nash_pct_low_cost_mean": 33.782121,
+   "profit_vs_nash_pct_low_cost_lo": 32.667485,
+   "profit_vs_nash_pct_low_cost_hi": 34.861263,
+   "price_low_cost": 1.629177
+  }
+ ],
+ "benchmarks": {
+  "c2=1": {
+   "p_nash": [
+    1.472927,
+    1.472927
+   ],
+   "p_mono": [
+    1.924981,
+    1.924981
+   ],
+   "pi_nash": [
+    0.222927,
+    0.222927
+   ],
+   "pi_mono": [
+    0.33749,
+    0.33749
+   ],
+   "cs_nash": 0.715098,
+   "cs_mono": 0.327078,
+   "grid": [
+    1.427721,
+    1.466469,
+    1.505216,
+    1.543964,
+    1.582711,
+    1.621459,
+    1.660206,
+    1.698954,
+    1.737701,
+    1.776449,
+    1.815196,
+    1.853944,
+    1.892691,
+    1.931439,
+    1.970186
+   ]
+  },
+  "c2=0.875": {
+   "p_nash": [
+    1.441349,
+    1.395877
+   ],
+   "p_mono": [
+    1.976742,
+    1.851742
+   ],
+   "pi_nash": [
+    0.191349,
+    0.270877
+   ],
+   "pi_mono": [
+    0.274375,
+    0.452367
+   ],
+   "cs_nash": 0.767586,
+   "cs_mono": 0.34069,
+   "grid": [
+    1.33779,
+    1.387579,
+    1.437367,
+    1.487156,
+    1.536944,
+    1.586732,
+    1.636521,
+    1.686309,
+    1.736098,
+    1.785886,
+    1.835675,
+    1.885463,
+    1.935251,
+    1.98504,
+    2.034828
+   ]
+  },
+  "c2=0.75": {
+   "p_nash": [
+    1.414199,
+    1.325388
+   ],
+   "p_mono": [
+    2.040511,
+    1.790511
+   ],
+   "pi_nash": [
+    0.164199,
+    0.325388
+   ],
+   "pi_mono": [
+    0.212601,
+    0.57791
+   ],
+   "cs_nash": 0.817118,
+   "cs_mono": 0.356502,
+   "grid": [
+    1.253876,
+    1.315172,
+    1.376468,
+    1.437764,
+    1.499061,
+    1.560357,
+    1.621653,
+    1.682949,
+    1.744246,
+    1.805542,
+    1.866838,
+    1.928134,
+    1.989431,
+    2.050727,
+    2.112023
+   ]
+  },
+  "c2=0.5": {
+   "p_nash": [
+    1.372327,
+    1.203772
+   ],
+   "p_mono": [
+    2.198402,
+    1.698402
+   ],
+   "pi_nash": [
+    0.122327,
+    0.453772
+   ],
+   "pi_mono": [
+    0.113052,
+    0.83535
+   ],
+   "cs_nash": 0.905942,
+   "cs_mono": 0.391821,
+   "grid": [
+    1.104309,
+    1.189563,
+    1.274817,
+    1.360071,
+    1.445325,
+    1.530579,
+    1.615833,
+    1.701087,
+    1.786341,
+    1.871595,
+    1.956849,
+    2.042103,
+    2.127357,
+    2.212611,
+    2.297865
+   ]
+  }
+ }
+}
