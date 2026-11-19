@@ -93,6 +93,13 @@ def run(out_dir, quick=False):
     importance = sorted(({"feature": f, "auc_drop_mean": float(a), "auc_drop_std": float(s)}
                          for f, a, s in zip(DYNAMIC, imp.importances_mean, imp.importances_std)),
                         key=lambda r: -r["auc_drop_mean"])
+    # single-feature AUC on held-out windows (direction-free: max(AUC, 1 - AUC)); the
+    # boosted model can lean on any one of several redundant features, so permutation
+    # importance alone understates features that carry the same information
+    from sklearn.metrics import roc_auc_score
+    univariate = sorted(({"feature": f,
+                          "auc": float(max(a := roc_auc_score(test["label"], test[f]), 1 - a))}
+                         for f in LEVEL + DYNAMIC), key=lambda r: -r["auc"])
     class_means = data.groupby("source")[LEVEL + DYNAMIC].mean().round(4).to_dict("index")
 
     # ---- distribution shift: models are not refitted -----------------------------------
@@ -134,7 +141,7 @@ def run(out_dir, quick=False):
                "train_windows": int(len(train)), "test_windows": int(len(test)),
                "classifier": "sklearn GradientBoostingClassifier(n_estimators=200, max_depth=3, "
                              "learning_rate=0.05, subsample=0.8)",
-               "rows": rows, "importance_dynamic": importance,
+               "rows": rows, "importance_dynamic": importance, "univariate_auc": univariate,
                "feature_means_by_source": class_means}
     write_results(out_dir, NAME, payload, test)
     return payload
