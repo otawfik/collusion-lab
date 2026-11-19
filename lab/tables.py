@@ -1,0 +1,130 @@
+"""Markdown tables for the README, generated from the JSON results (no hand-typed numbers).
+
+    python -m lab.tables results/full > docs/tables.md
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+
+def ci(r, stem, digits=2, pct=False):
+    m, lo, hi = r.get(f"{stem}_mean"), r.get(f"{stem}_lo"), r.get(f"{stem}_hi")
+    if m is None:
+        return "n/a"
+    f = (lambda x: f"{100 * x:.0f}%") if pct else (lambda x: f"{x:.{digits}f}")
+    if lo is None or hi is None:
+        return f(m)
+    return f"{f(m)} [{f(lo)}, {f(hi)}]"
+
+
+def table(header, rows):
+    out = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+    out += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
+    return "\n".join(out)
+
+
+def load(d, name):
+    p = Path(d) / f"{name}.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def conv(r):
+    c = r.get("converged_share")
+    return "n/a" if c is None else f"{100 * c:.1f}%"
+
+
+def main(argv=None):
+    d = (argv or sys.argv[1:])[0]
+    out = []
+    p = load(d, "replication")
+    if p:
+        b = p["benchmarks"]
+        out.append("### Benchmarks (baseline duopoly)\n")
+        out.append(table(["p_N", "p_M", "π_N (per firm)", "π_M (per firm)", "CS at p_N", "CS at p_M", "grid"],
+                         [[f"{b['p_nash'][0]:.4f}", f"{b['p_mono'][0]:.4f}", f"{b['pi_nash'][0]:.4f}",
+                           f"{b['pi_mono'][0]:.4f}", f"{b['cs_nash']:.4f}", f"{b['cs_mono']:.4f}",
+                           f"{b['grid'][0]:.4f} to {b['grid'][-1]:.4f}, 15 points"]]))
+        out.append("\n### Replication\n")
+        out.append(table(["agents", "sessions", "converged", "Δ", "mean price", "CS vs Nash",
+                          "deviation punished", "deviation unprofitable", "back on path ≤20 periods"],
+                         [[r["label"], r["n_sessions"], conv(r), ci(r, "delta"), f"{r['price_mean']:.3f}",
+                           ci(r, "cs_vs_nash_pct", 1) + " %", ci(r, "punished", pct=True),
+                           ci(r, "unprofitable", pct=True), ci(r, "returned", pct=True)] for r in p["rows"]]))
+        t = p["timing"]
+        out.append(f"\nSingle-thread runtime, baseline: {t['seconds_per_session']:.3f} s per session "
+                   f"({t['ns_per_period']:.0f} ns per period, mean of {t['sessions_timed']} sessions). "
+                   f"Mean periods to convergence: {p['rows'][0]['periods_mean']:,.0f}. "
+                   f"Sessions ending at a symmetric price pair: {100 * p['baseline_symmetric_share']:.0f}%; "
+                   f"ending in a cycle longer than one period: {100 * p['rows'][0]['cycle_share']:.0f}%.")
+    p = load(d, "nfirms")
+    if p:
+        out.append("\n### (a) Number of firms\n")
+        out.append(table(["n", "sessions", "period cap", "converged", "mean periods", "Δ", "paper (slides)",
+                          "punished", "unprofitable", "CS vs Nash"],
+                         [[r["n_firms"], r["n_sessions"], f"{r['max_periods']:,}", conv(r),
+                           f"{r['periods_mean']:,.0f}", ci(r, "delta"), f"{r['paper_delta']:.2f}",
+                           ci(r, "punished", pct=True), ci(r, "unprofitable", pct=True),
+                           ci(r, "cs_vs_nash_pct", 1) + " %"] for r in p["rows"]]))
+    p = load(d, "asymmetry")
+    if p:
+        out.append("\n### (b1) Asymmetric costs (c1 = 1)\n")
+        out.append(table(["c2", "sessions", "efficient firm's Nash share", "industry Δ",
+                          "high-cost firm profit vs its Nash", "low-cost firm profit vs its Nash",
+                          "punished", "CS vs Nash"],
+                         [[f"{r['c2']:g}", r["n_sessions"], f"{100 * r['nash_share_efficient']:.1f}%",
+                           ci(r, "delta"), ci(r, "profit_vs_nash_pct_high_cost", 1) + " %",
+                           ci(r, "profit_vs_nash_pct_low_cost", 1) + " %", ci(r, "punished", pct=True),
+                           ci(r, "cs_vs_nash_pct", 1) + " %"] for r in p["rows"]]))
+    p = load(d, "shock")
+    if p:
+        out.append("\n### (b2) Demand shock after convergence\n")
+        out.append(table(["variant", "sessions", "periods after shock", "Δ before", "Δ just after (old strategies)",
+                          "Δ at end", "change", "best Δ on grid", "greedy cells changed", "punished at end",
+                          "median periods to settle [95% CI]"],
+                         [[r["label"], r["n_sessions"], f"{r['post_periods']:,}", ci(r, "delta_pre"),
+                           ci(r, "delta_at_shock"), ci(r, "delta"), ci(r, "delta_change"),
+                           f"{r['delta_max_on_grid']:.2f}", ci(r, "policy_cells_changed", pct=True),
+                           ci(r, "punished", pct=True),
+                           f"{r['settle_periods_median']:,.0f} [{r['settle_periods_lo']:,.0f}, {r['settle_periods_hi']:,.0f}]"]
+                          for r in p["rows"]]))
+    p = load(d, "policy")
+    if p:
+        out.append("\n### (c) Policy interventions\n")
+        out.append(table(["intervention", "sessions", "Δ", "Δ if both priced at the cap", "mean price",
+                          "CS vs Nash", "punished", "unprofitable"],
+                         [[r["label"], r["n_sessions"], ci(r, "delta"),
+                           f"{r['delta_if_both_at_cap']:.2f}" if "delta_if_both_at_cap" in r else "",
+                           f"{r['price_mean']:.3f}", ci(r, "cs_vs_nash_pct", 1) + " %",
+                           ci(r, "punished", pct=True), ci(r, "unprofitable", pct=True)] for r in p["rows"]]))
+    p = load(d, "dqn")
+    if p:
+        out.append("\n### (d) Function approximation (DQN)\n")
+        out.append(table(["agents", "sessions", "periods", "Δ", "CS vs Nash", "punished", "unprofitable",
+                          "greedy cells changed in last 5% of training", "wall s per session"],
+                         [[r["label"], r["n_sessions"], f"{r.get('periods', r.get('periods_mean', 0)):,.0f}",
+                           ci(r, "delta"), ci(r, "cs_vs_nash_pct", 1) + " %", ci(r, "punished", pct=True),
+                           ci(r, "unprofitable", pct=True),
+                           ci(r, "policy_cells_changed_last_5pct", pct=True) if "policy_cells_changed_last_5pct_mean" in r else "",
+                           r.get("seconds_per_session", "")] for r in p["rows"]]))
+    p = load(d, "detector")
+    if p:
+        out.append("\n### (e) Detector\n")
+        out.append(table(["evaluation set", "sessions", "windows", "AUC, dynamics features", "AUC, price-level features",
+                          "AUC, all", "flag rate on positives", "flag rate on negatives",
+                          "AUC (dynamics) vs actual punishment"],
+                         [[r["label"], r["n_sessions"], r["n_windows"], ci(r, "auc_dynamic"), ci(r, "auc_level"),
+                           ci(r, "auc_all"), "" if r["tpr_dynamic"] is None else f"{100 * r['tpr_dynamic']:.0f}%",
+                           "" if r["fpr_dynamic"] is None else f"{100 * r['fpr_dynamic']:.0f}%",
+                           ci(r, "auc_dynamic_vs_conduct")] for r in p["rows"]]))
+        out.append("\nPermutation importance (dynamics model, held-out AUC drop): " + ", ".join(
+            f"{i['feature']} {i['auc_drop_mean']:.3f}" for i in p["importance_dynamic"]) + ".")
+        if "univariate_auc" in p:
+            out.append("\nSingle-feature held-out AUC: " + ", ".join(
+                f"{i['feature']} {i['auc']:.2f}" for i in p["univariate_auc"]) + ".")
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()
