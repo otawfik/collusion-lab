@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from numba import njit, prange
 
-LEVEL = ["price_mean", "price_std", "price_min", "price_max"]
+LEVEL = ["price_mean", "price_median"]
 DYNAMIC = ["change_rate", "modal_share", "excursion_len", "follow_cut", "follow_cut_excess",
            "xcorr_lag1", "xcorr_lag0", "own_autocorr", "rel_gap"]
 
@@ -75,9 +75,7 @@ def window_features(P):
     f = {}
     flat = P.reshape(N, -1)
     f["price_mean"] = flat.mean(axis=1)
-    f["price_std"] = flat.std(axis=1)
-    f["price_min"] = flat.min(axis=1)
-    f["price_max"] = flat.max(axis=1)
+    f["price_median"] = np.median(flat, axis=1)
     f["change_rate"] = (np.abs(d) > 1e-12).mean(axis=(1, 2))
     # share of periods at the most common price pair, and mean length of spells away from it
     modal = np.empty(N)
