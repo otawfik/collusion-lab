@@ -23,7 +23,10 @@ def to_jsonable(o):
         return to_jsonable(o.tolist())
     if isinstance(o, (np.floating, float)):
         f = float(o)
-        return None if f != f else round(f, 6)
+        if f != f:
+            return None
+        # six decimals, except for small magnitudes (beta = 2.5e-7 must not become 0)
+        return round(f, 6) if f == 0 or abs(f) >= 1e-3 else float(f"{f:.6g}")
     if isinstance(o, (np.integer,)):
         return int(o)
     if isinstance(o, (np.bool_,)):

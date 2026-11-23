@@ -1,0 +1,9 @@
+{
+ "seconds": {
+  "grid": 27688.2
+ },
+ "quick": false,
+ "python": "3.12.16",
+ "machine": "arm64",
+ "system": "Darwin"
+}
