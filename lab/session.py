@@ -273,3 +273,113 @@ def impulse_response(env: Env, G, last, deviator=0, dev_len=1, horizon=20, long_
     returned = (ret >= 0) & (ret < horizon) & ~null
     return {"base": pb, "dev": pd_, "gain": gain, "return_time": ret, "null": null,
             "punished": punished, "unprofitable": unprofitable, "returned": returned}
+
+
+# ---------------------------------------------------------------------- equilibrium check
+@njit(cache=True)
+def _eq_one(G, last, EPI, m, delta, tol, max_iter):
+    """Is each agent's learned strategy a best response to the other agents' strategies?
+
+    With rivals' strategies fixed, agent i faces a finite Markov decision problem: the
+    state is last period's joint price, and its own price a moves play to the joint
+    action (a, rivals' learned prices in that state). V_opt solves that problem by value
+    iteration; V_pol is the value of following the learned strategy instead. Returns,
+    per agent, the mean relative loss (V_opt - V_pol) / V_opt over the states of the
+    limit cycle, the largest relative loss over all states, and the share of all states
+    in which the learned price attains the optimal value.
+    """
+    n, S = G.shape
+    pw = np.ones(n, dtype=np.int64)
+    for i in range(1, n):
+        pw[i] = pw[i - 1] * m
+    nxt = np.empty(S, dtype=np.int64)
+    for s in range(S):
+        nxt[s] = _step(G, s, m)
+    cyc = limit_cycle(G, last, m)
+    loss_path = np.empty(n)
+    loss_max = np.empty(n)
+    share_opt = np.empty(n)
+    for i in range(n):
+        v_opt = np.zeros(S)
+        v_pol = np.zeros(S)
+        new = np.empty(S)
+        for _ in range(max_iter):
+            diff = 0.0
+            for s in range(S):
+                base = nxt[s] - G[i, s] * pw[i]
+                best = -1e300
+                for a in range(m):
+                    j = base + a * pw[i]
+                    v = EPI[j, i] + delta * v_opt[j]
+                    if v > best:
+                        best = v
+                new[s] = best
+                d = abs(best - v_opt[s])
+                if d > diff:
+                    diff = d
+            v_opt[:] = new
+            if diff < tol:
+                break
+        for _ in range(max_iter):
+            diff = 0.0
+            for s in range(S):
+                j = nxt[s]
+                new[s] = EPI[j, i] + delta * v_pol[j]
+                d = abs(new[s] - v_pol[s])
+                if d > diff:
+                    diff = d
+            v_pol[:] = new
+            if diff < tol:
+                break
+        n_opt = 0
+        worst = 0.0
+        for s in range(S):
+            # value of the learned price now and optimal play afterwards
+            q_learned = EPI[nxt[s], i] + delta * v_opt[nxt[s]]
+            if v_opt[s] - q_learned <= 1e-9:
+                n_opt += 1
+            rel = (v_opt[s] - v_pol[s]) / v_opt[s]
+            if rel > worst:
+                worst = rel
+        share_opt[i] = n_opt / S
+        loss_max[i] = worst
+        acc = 0.0
+        for t in range(cyc.shape[0]):
+            s = cyc[t]
+            acc += (v_opt[s] - v_pol[s]) / v_opt[s]
+        loss_path[i] = acc / cyc.shape[0]
+    return loss_path, loss_max, share_opt
+
+
+@njit(parallel=True, cache=True)
+def _eq_many(G_all, last, EPI, m, delta, tol, max_iter):
+    n_sess, n, S = G_all.shape
+    loss_path = np.empty((n_sess, n))
+    loss_max = np.empty((n_sess, n))
+    share_opt = np.empty((n_sess, n))
+    for k in prange(n_sess):
+        a, b, c = _eq_one(G_all[k].astype(np.int64), last[k], EPI, m, delta, tol, max_iter)
+        loss_path[k] = a
+        loss_max[k] = b
+        share_opt[k] = c
+    return loss_path, loss_max, share_opt
+
+
+def equilibrium_check(env: Env, G, last, tol=1e-12, max_iter=5000, eps=1e-8):
+    """Test whether learned strategy profiles are Nash equilibria of the repeated game.
+
+    Strategies are restricted to one-period memory, which is without loss for a best
+    response to one-period-memory rivals. Per session:
+      loss_path      (sessions, n) relative value lost on the limit cycle by not playing
+                     a best response (the paper's "Q-loss", measured on the path)
+      nash_on_path   every agent's loss on the path is below eps: no agent can gain by
+                     switching to any other strategy, starting from where play has settled
+      nash_all       every agent's strategy is optimal from every state (subgame perfect
+                     within the one-period-memory class)
+      share_optimal  (sessions, n) share of states in which the learned price is optimal
+    """
+    assert env.cfg.memory == 1, "the equilibrium check needs agents that condition on past prices"
+    lp, lm, so = _eq_many(np.asarray(G), np.asarray(last, dtype=np.int64), env.EPI, env.m,
+                          env.cfg.delta, tol, max_iter)
+    return {"loss_path": lp, "loss_max": lm, "share_optimal": so,
+            "nash_on_path": (lp < eps).all(axis=1), "nash_all": (lm < eps).all(axis=1)}
