@@ -12,9 +12,9 @@ import platform
 import time
 from pathlib import Path
 
-from .experiments import asymmetry, detector, dqn, nfirms, policy, replication, shock
+from .experiments import asymmetry, detector, dqn, grid, nfirms, policy, replication, shock
 
-EXPERIMENTS = {m.NAME: m for m in (replication, nfirms, asymmetry, shock, policy, dqn, detector)}
+EXPERIMENTS = {m.NAME: m for m in (replication, grid, nfirms, asymmetry, shock, policy, dqn, detector)}
 
 
 def main(argv=None):

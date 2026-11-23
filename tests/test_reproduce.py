@@ -46,3 +46,38 @@ def test_dqn_trains_independent_sessions_and_yields_valid_policies():
     out0 = train_dqn(env, 2, seed=1, cfg=DQNConfig(periods=200, beta=1e-2, warmup=50,
                                                     checkpoints=1, memory=0, threads=1))
     assert out0["G"].shape == (2, 2, 1)
+
+
+def test_grid_cells_and_resume(tmp_path, monkeypatch):
+    """The grid covers every (alpha, beta) pair once and an interrupted run is resumed."""
+    from lab.experiments import grid
+    assert len(grid.cells(False)) == len(grid.ALPHAS) * len(grid.BETAS) + 1
+    assert len(set(grid.cells(False))) == len(grid.cells(False))
+    assert (0.15, 4e-6) in grid.cells(False) and (0.15, 4e-6) in grid.cells(True)
+
+    calls = []
+
+    def fake(alpha, beta, n, seed0):
+        import pandas as pd
+        calls.append((alpha, beta, seed0))
+        if len(calls) == 3 and not fake.resumed:
+            raise KeyboardInterrupt
+        label = grid.cell_label(alpha, beta)
+        return ({"label": label, "n_sessions": n, "alpha": alpha, "beta": beta,
+                 "delta_mean": alpha, "periods_mean": 1.0, "wall_seconds": 0.0},
+                pd.DataFrame({"label": [label] * n, "seed": range(seed0, seed0 + n)}))
+
+    fake.resumed = False
+    monkeypatch.setattr(grid, "run_one", fake)
+    try:
+        grid.run(tmp_path, quick=True)
+    except KeyboardInterrupt:
+        pass
+    partial = json.loads((tmp_path / "grid.json").read_text())
+    assert partial["complete"] is False and len(partial["rows"]) == 2
+    fake.resumed = True
+    calls.clear()
+    done = grid.run(tmp_path, quick=True)
+    assert len(calls) == len(grid.cells(True)) - 2            # the two finished cells are reused
+    assert done["complete"] and len(done["rows"]) == len(grid.cells(True))
+    assert len({s for _, _, s in calls}) == len(calls)        # distinct seed blocks
