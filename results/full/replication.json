@@ -78,7 +78,20 @@
    "returned_hi": 0.994,
    "converged_share": 1.0,
    "periods_mean": 1870938.62,
-   "wall_seconds": 224.88
+   "wall_seconds": 359.67,
+   "nash_on_path_mean": 0.003,
+   "nash_on_path_lo": 0.0,
+   "nash_on_path_hi": 0.007,
+   "nash_all_mean": 0.0,
+   "nash_all_lo": 0.0,
+   "nash_all_hi": 0.0,
+   "loss_path_mean": 0.130079,
+   "loss_path_lo": 0.127145,
+   "loss_path_hi": 0.133195,
+   "share_optimal_mean": 0.14466,
+   "share_optimal_lo": 0.141471,
+   "share_optimal_hi": 0.147971,
+   "loss_path_not_nash_mean": 0.13047
   },
   {
    "label": "no memory",
@@ -106,7 +119,7 @@
    "returned_hi": 1.0,
    "converged_share": 1.0,
    "periods_mean": 1946209.808,
-   "wall_seconds": 15.67
+   "wall_seconds": 182.07
   },
   {
    "label": "myopic (delta=0)",
@@ -134,7 +147,20 @@
    "returned_hi": 0.692,
    "converged_share": 1.0,
    "periods_mean": 2160142.69,
-   "wall_seconds": 190.23
+   "wall_seconds": 257.92,
+   "nash_on_path_mean": 0.056,
+   "nash_on_path_lo": 0.036,
+   "nash_on_path_hi": 0.076,
+   "nash_all_mean": 0.0,
+   "nash_all_lo": 0.0,
+   "nash_all_hi": 0.0,
+   "loss_path_mean": 0.009953,
+   "loss_path_lo": 0.009433,
+   "loss_path_hi": 0.010488,
+   "share_optimal_mean": 0.189996,
+   "share_optimal_lo": 0.187911,
+   "share_optimal_hi": 0.192107,
+   "loss_path_not_nash_mean": 0.010543
   },
   {
    "label": "no memory, myopic",
@@ -162,7 +188,7 @@
    "returned_hi": 0.778,
    "converged_share": 1.0,
    "periods_mean": 2013409.89,
-   "wall_seconds": 172.87
+   "wall_seconds": 124.76
   }
  ],
  "baseline_price_hist": {
@@ -994,8 +1020,8 @@
  },
  "timing": {
   "sessions_timed": 20,
-  "seconds_per_session": 1.464374,
-  "ns_per_period": 826.437168
+  "seconds_per_session": 1.419836,
+  "ns_per_period": 801.301727
  },
  "paper_reference": {
   "delta_n2": 0.85,

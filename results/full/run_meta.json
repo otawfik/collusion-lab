@@ -1,6 +1,7 @@
 {
  "seconds": {
-  "grid": 27688.2
+  "grid": 27688.2,
+  "replication": 1003.7
  },
  "quick": false,
  "python": "3.12.16",
