@@ -52,7 +52,7 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     new_dir, old_dir = Path(argv[0]), Path(argv[1])
     problems, total = [], 0
-    files = sorted(p for p in old_dir.glob("*.json") if p.name != "run_meta.json")
+    files = sorted(p for p in old_dir.glob("*.json") if p.name not in ("run_meta.json", "timing.json"))
     if not files:
         print(f"no committed results in {old_dir}")
         return 1

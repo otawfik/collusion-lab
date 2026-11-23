@@ -1,0 +1,14 @@
+{
+ "sessions_timed": 20,
+ "seconds_per_session": 0.09069948319229297,
+ "ns_per_period": 51.187346185828495,
+ "parallel_sessions": 16,
+ "parallel_threads": 4,
+ "parallel_wall_seconds": 0.47,
+ "parallel_sessions_per_second": 33.73,
+ "mean_periods": 1910799.4375,
+ "load_average_1m_at_start": 10.64208984375,
+ "cpu_count": 8,
+ "machine": "arm64",
+ "system": "Darwin"
+}

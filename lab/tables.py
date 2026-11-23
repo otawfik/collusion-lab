@@ -70,10 +70,19 @@ def main(argv=None):
                                "n/a" if r.get("loss_path_not_nash_mean") is None
                                else f"{100 * r['loss_path_not_nash_mean']:.1f}%",
                                ci(r, "share_optimal", pct=True)] for r in eq]))
-        t = p["timing"]
-        out.append(f"\nSingle-thread runtime, baseline: {t['seconds_per_session']:.3f} s per session "
-                   f"({t['ns_per_period']:.0f} ns per period, mean of {t['sessions_timed']} sessions). "
-                   f"Mean periods to convergence: {p['rows'][0]['periods_mean']:,.0f}. "
+        t = load(d, "timing")          # standalone measurement, if it has been run
+        if t:
+            out.append(f"\nRuntime, baseline: {t['seconds_per_session']:.3f} s per session on one thread "
+                       f"({t['ns_per_period']:.0f} ns per period, mean of {t['sessions_timed']} sessions); "
+                       f"{t['parallel_sessions_per_second']:.1f} sessions per second on "
+                       f"{t['parallel_threads']} threads ({t['machine']}, {t['cpu_count']} cores, "
+                       f"1-minute load average {t['load_average_1m_at_start']:.1f} when measured).")
+        else:
+            t = p["timing"]
+            out.append(f"\nSingle-thread runtime, baseline: {t['seconds_per_session']:.3f} s per session "
+                       f"({t['ns_per_period']:.0f} ns per period, mean of {t['sessions_timed']} sessions, "
+                       f"measured during the sweep).")
+        out.append(f"\nMean periods to convergence: {p['rows'][0]['periods_mean']:,.0f}. "
                    f"Sessions ending at a symmetric price pair: {100 * p['baseline_symmetric_share']:.0f}%; "
                    f"ending in a cycle longer than one period: {100 * p['rows'][0]['cycle_share']:.0f}%.")
     p = load(d, "grid")
