@@ -19,6 +19,13 @@ def ci(r, stem, digits=2, pct=False):
     return f"{f(m)} [{f(lo)}, {f(hi)}]"
 
 
+def pct1(r, stem):
+    m, lo, hi = r.get(f"{stem}_mean"), r.get(f"{stem}_lo"), r.get(f"{stem}_hi")
+    if m is None:
+        return "n/a"
+    return f"{100 * m:.1f}%" if lo is None else f"{100 * m:.1f}% [{100 * lo:.1f}%, {100 * hi:.1f}%]"
+
+
 def table(header, rows):
     out = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     out += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
@@ -52,6 +59,17 @@ def main(argv=None):
                          [[r["label"], r["n_sessions"], conv(r), ci(r, "delta"), f"{r['price_mean']:.3f}",
                            ci(r, "cs_vs_nash_pct", 1) + " %", ci(r, "punished", pct=True),
                            ci(r, "unprofitable", pct=True), ci(r, "returned", pct=True)] for r in p["rows"]]))
+        eq = [r for r in p["rows"] if "nash_on_path_mean" in r]
+        if eq:
+            out.append("\nAre the learned strategies best responses to each other? (agents with memory)\n")
+            out.append(table(["agents", "sessions", "both best responses on the path",
+                              "both optimal in every state", "value an optimal rival would gain, on the path",
+                              "same, sessions not in equilibrium", "states where the learned price is optimal"],
+                             [[r["label"], r["n_sessions"], ci(r, "nash_on_path", pct=True),
+                               ci(r, "nash_all", pct=True), pct1(r, "loss_path"),
+                               "n/a" if r.get("loss_path_not_nash_mean") is None
+                               else f"{100 * r['loss_path_not_nash_mean']:.1f}%",
+                               ci(r, "share_optimal", pct=True)] for r in eq]))
         t = p["timing"]
         out.append(f"\nSingle-thread runtime, baseline: {t['seconds_per_session']:.3f} s per session "
                    f"({t['ns_per_period']:.0f} ns per period, mean of {t['sessions_timed']} sessions). "
