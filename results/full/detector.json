@@ -1,0 +1,342 @@
+{
+ "experiment": "detector",
+ "window": 200,
+ "windows_per_session": 4,
+ "tremble": 0.02,
+ "train_sessions": {
+  "memory": 400,
+  "no memory": 200,
+  "no memory, myopic": 200
+ },
+ "train_windows": 2240,
+ "test_windows": 960,
+ "classifier": "sklearn GradientBoostingClassifier(n_estimators=200, max_depth=3, learning_rate=0.05, subsample=0.8)",
+ "rows": [
+  {
+   "label": "held-out sessions (in distribution)",
+   "note": "",
+   "n_sessions": 240,
+   "n_windows": 960,
+   "positive_share": 0.5,
+   "conduct_share_in_positives": 0.933333,
+   "delta_positives": 0.843537,
+   "delta_negatives": 0.619362,
+   "auc_dynamic_mean": 0.998924,
+   "auc_dynamic_lo": 0.996543,
+   "auc_dynamic_hi": 1.0,
+   "tpr_dynamic": 0.997917,
+   "fpr_dynamic": 0.0,
+   "auc_dynamic_vs_conduct_mean": 0.972872,
+   "auc_dynamic_vs_conduct_lo": 0.952341,
+   "auc_dynamic_vs_conduct_hi": 0.989638,
+   "auc_level_mean": 0.991063,
+   "auc_level_lo": 0.984167,
+   "auc_level_hi": 0.996198,
+   "auc_all_mean": 0.998934,
+   "auc_all_lo": 0.996575,
+   "auc_all_hi": 1.0
+  },
+  {
+   "label": "held-out, negatives = no memory only",
+   "note": "",
+   "n_sessions": 180,
+   "n_windows": 720,
+   "positive_share": 0.666667,
+   "conduct_share_in_positives": 0.933333,
+   "delta_positives": 0.843537,
+   "delta_negatives": 0.951286,
+   "auc_dynamic_mean": 0.998941,
+   "auc_dynamic_lo": 0.996676,
+   "auc_dynamic_hi": 1.0,
+   "tpr_dynamic": 0.997917,
+   "fpr_dynamic": 0.0,
+   "auc_dynamic_vs_conduct_mean": 0.94997,
+   "auc_dynamic_vs_conduct_lo": 0.914155,
+   "auc_dynamic_vs_conduct_hi": 0.983556,
+   "auc_level_mean": 0.986315,
+   "auc_level_lo": 0.976818,
+   "auc_level_hi": 0.99498,
+   "auc_all_mean": 0.998945,
+   "auc_all_lo": 0.996681,
+   "auc_all_hi": 1.0
+  },
+  {
+   "label": "held-out, negatives = no memory, myopic only",
+   "note": "",
+   "n_sessions": 180,
+   "n_windows": 720,
+   "positive_share": 0.666667,
+   "conduct_share_in_positives": 0.933333,
+   "delta_positives": 0.843537,
+   "delta_negatives": 0.287437,
+   "auc_dynamic_mean": 0.998906,
+   "auc_dynamic_lo": 0.996563,
+   "auc_dynamic_hi": 1.0,
+   "tpr_dynamic": 0.997917,
+   "fpr_dynamic": 0.0,
+   "auc_dynamic_vs_conduct_mean": 0.949937,
+   "auc_dynamic_vs_conduct_lo": 0.914143,
+   "auc_dynamic_vs_conduct_hi": 0.983497,
+   "auc_level_mean": 0.995812,
+   "auc_level_lo": 0.989882,
+   "auc_level_hi": 0.99964,
+   "auc_all_mean": 0.998924,
+   "auc_all_lo": 0.996601,
+   "auc_all_hi": 1.0
+  },
+  {
+   "label": "tremble rate 0.005 (trained on 0.02)",
+   "note": "same held-out sessions, different frequency of random price moves",
+   "n_sessions": 240,
+   "n_windows": 960,
+   "positive_share": 0.5,
+   "conduct_share_in_positives": 0.933333,
+   "delta_positives": 0.843537,
+   "delta_negatives": 0.619362,
+   "auc_dynamic_mean": 0.947693,
+   "auc_dynamic_lo": 0.930958,
+   "auc_dynamic_hi": 0.961747,
+   "tpr_dynamic": 0.89375,
+   "fpr_dynamic": 0.002083,
+   "auc_dynamic_vs_conduct_mean": 0.918913,
+   "auc_dynamic_vs_conduct_lo": 0.893444,
+   "auc_dynamic_vs_conduct_hi": 0.940517,
+   "auc_level_mean": 0.956434,
+   "auc_level_lo": 0.940344,
+   "auc_level_hi": 0.969956,
+   "auc_all_mean": 0.947689,
+   "auc_all_lo": 0.930846,
+   "auc_all_hi": 0.961699
+  },
+  {
+   "label": "tremble rate 0.1 (trained on 0.02)",
+   "note": "same held-out sessions, different frequency of random price moves",
+   "n_sessions": 240,
+   "n_windows": 960,
+   "positive_share": 0.5,
+   "conduct_share_in_positives": 0.933333,
+   "delta_positives": 0.843537,
+   "delta_negatives": 0.619362,
+   "auc_dynamic_mean": 0.855382,
+   "auc_dynamic_lo": 0.835103,
+   "auc_dynamic_hi": 0.875535,
+   "tpr_dynamic": 1.0,
+   "fpr_dynamic": 0.9875,
+   "auc_dynamic_vs_conduct_mean": 0.833531,
+   "auc_dynamic_vs_conduct_lo": 0.809545,
+   "auc_dynamic_vs_conduct_hi": 0.856592,
+   "auc_level_mean": 0.628437,
+   "auc_level_lo": 0.564701,
+   "auc_level_hi": 0.694506,
+   "auc_all_mean": 0.879449,
+   "auc_all_lo": 0.857415,
+   "auc_all_hi": 0.900212
+  },
+  {
+   "label": "price cap at p_N + 0.5(p_M - p_N)",
+   "note": "agents trained under the cap",
+   "n_sessions": 300,
+   "n_windows": 1200,
+   "positive_share": 0.5,
+   "conduct_share_in_positives": 0.833333,
+   "delta_positives": 0.536476,
+   "delta_negatives": 0.462553,
+   "auc_dynamic_mean": 0.99885,
+   "auc_dynamic_lo": 0.997029,
+   "auc_dynamic_hi": 0.999866,
+   "tpr_dynamic": 0.966667,
+   "fpr_dynamic": 0.0,
+   "auc_dynamic_vs_conduct_mean": 0.93002,
+   "auc_dynamic_vs_conduct_lo": 0.90192,
+   "auc_dynamic_vs_conduct_hi": 0.957962,
+   "auc_level_mean": 0.558289,
+   "auc_level_lo": 0.491294,
+   "auc_level_hi": 0.618729,
+   "auc_all_mean": 0.998742,
+   "auc_all_lo": 0.996828,
+   "auc_all_hi": 0.999799
+  },
+  {
+   "label": "DQN agents",
+   "note": "label = architecture; many DQN-with-memory sessions do not punish, see conduct share",
+   "n_sessions": 192,
+   "n_windows": 768,
+   "positive_share": 0.5,
+   "conduct_share_in_positives": 0.427083,
+   "delta_positives": 0.411288,
+   "delta_negatives": 0.257736,
+   "auc_dynamic_mean": 0.995009,
+   "auc_dynamic_lo": 0.988362,
+   "auc_dynamic_hi": 0.999466,
+   "tpr_dynamic": 0.942708,
+   "fpr_dynamic": 0.0,
+   "auc_dynamic_vs_conduct_mean": 0.825094,
+   "auc_dynamic_vs_conduct_lo": 0.776297,
+   "auc_dynamic_vs_conduct_hi": 0.869786,
+   "auc_level_mean": 0.744351,
+   "auc_level_lo": 0.678342,
+   "auc_level_hi": 0.804345,
+   "auc_all_mean": 0.994907,
+   "auc_all_lo": 0.988062,
+   "auc_all_hi": 0.99938
+  },
+  {
+   "label": "myopic best-response firms (all negatives)",
+   "note": "firms react to each other but there is no reward-punishment scheme; AUC undefined, read fpr_dynamic",
+   "n_sessions": 150,
+   "n_windows": 600,
+   "positive_share": 0.0,
+   "conduct_share_in_positives": null,
+   "delta_positives": null,
+   "delta_negatives": 0.095638,
+   "auc_dynamic_mean": null,
+   "auc_dynamic_lo": null,
+   "auc_dynamic_hi": null,
+   "tpr_dynamic": null,
+   "fpr_dynamic": 0.975,
+   "auc_dynamic_vs_conduct_mean": 0.484507,
+   "auc_dynamic_vs_conduct_lo": 0.411416,
+   "auc_dynamic_vs_conduct_hi": 0.548864,
+   "auc_level_mean": null,
+   "auc_level_lo": null,
+   "auc_level_hi": null,
+   "auc_all_mean": null,
+   "auc_all_lo": null,
+   "auc_all_hi": null
+  }
+ ],
+ "importance_dynamic": [
+  {
+   "feature": "excursion_len",
+   "auc_drop_mean": 0.375608,
+   "auc_drop_std": 0.013518
+  },
+  {
+   "feature": "change_rate",
+   "auc_drop_mean": 0.063044,
+   "auc_drop_std": 0.006717
+  },
+  {
+   "feature": "modal_share",
+   "auc_drop_mean": 0.000355252,
+   "auc_drop_std": 0.000465538
+  },
+  {
+   "feature": "follow_cut",
+   "auc_drop_mean": 6.72743e-06,
+   "auc_drop_std": 0.000508712
+  },
+  {
+   "feature": "xcorr_lag0",
+   "auc_drop_mean": 6.66134e-17,
+   "auc_drop_std": 5.43896e-17
+  },
+  {
+   "feature": "follow_cut_excess",
+   "auc_drop_mean": 2.77556e-17,
+   "auc_drop_std": 4.80741e-17
+  },
+  {
+   "feature": "own_autocorr",
+   "auc_drop_mean": 1.66533e-17,
+   "auc_drop_std": 3.96429e-17
+  },
+  {
+   "feature": "xcorr_lag1",
+   "auc_drop_mean": 0.0,
+   "auc_drop_std": 0.0
+  },
+  {
+   "feature": "rel_gap",
+   "auc_drop_mean": -1.08507e-06,
+   "auc_drop_std": 2.32721e-06
+  }
+ ],
+ "univariate_auc": [
+  {
+   "feature": "change_rate",
+   "auc": 0.991897
+  },
+  {
+   "feature": "modal_share",
+   "auc": 0.989944
+  },
+  {
+   "feature": "excursion_len",
+   "auc": 0.988051
+  },
+  {
+   "feature": "follow_cut",
+   "auc": 0.987405
+  },
+  {
+   "feature": "follow_cut_excess",
+   "auc": 0.773513
+  },
+  {
+   "feature": "rel_gap",
+   "auc": 0.7348
+  },
+  {
+   "feature": "own_autocorr",
+   "auc": 0.711623
+  },
+  {
+   "feature": "xcorr_lag0",
+   "auc": 0.71125
+  },
+  {
+   "feature": "xcorr_lag1",
+   "auc": 0.636024
+  },
+  {
+   "feature": "price_median",
+   "auc": 0.588945
+  },
+  {
+   "feature": "price_mean",
+   "auc": 0.564744
+  }
+ ],
+ "feature_means_by_source": {
+  "memory": {
+   "price_mean": 1.7641,
+   "price_median": 1.7749,
+   "change_rate": 0.4263,
+   "modal_share": 0.6728,
+   "excursion_len": 4.1313,
+   "follow_cut": 0.4117,
+   "follow_cut_excess": 0.1998,
+   "xcorr_lag1": 0.0758,
+   "xcorr_lag0": 0.2224,
+   "own_autocorr": -0.371,
+   "rel_gap": 0.6349
+  },
+  "no memory": {
+   "price_mean": 1.8524,
+   "price_median": 1.8553,
+   "change_rate": 0.0375,
+   "modal_share": 0.9625,
+   "excursion_len": 1.0363,
+   "follow_cut": 0.0139,
+   "follow_cut_excess": -0.0048,
+   "xcorr_lag1": -0.0022,
+   "xcorr_lag0": 0.0019,
+   "own_autocorr": -0.4909,
+   "rel_gap": 0.2469
+  },
+  "no memory, myopic": {
+   "price_mean": 1.559,
+   "price_median": 1.5595,
+   "change_rate": 0.0373,
+   "modal_share": 0.9627,
+   "excursion_len": 1.04,
+   "follow_cut": 0.0173,
+   "follow_cut_excess": -0.0014,
+   "xcorr_lag1": -0.0014,
+   "xcorr_lag0": -0.0005,
+   "own_autocorr": -0.488,
+   "rel_gap": 0.594
+  }
+ }
+}

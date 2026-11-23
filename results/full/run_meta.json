@@ -1,7 +1,9 @@
 {
  "seconds": {
   "grid": 27688.2,
-  "replication": 1003.7
+  "replication": 1003.7,
+  "dqn": 3698.3,
+  "detector": 66.8
  },
  "quick": false,
  "python": "3.12.16",
