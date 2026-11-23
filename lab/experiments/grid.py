@@ -1,9 +1,9 @@
 """Learning-rate / exploration grid: the paper's main robustness exercise, at small scale.
 
 Calvano et al. (2020) sweep a 100 x 100 grid of (alpha, beta) with 1,000 sessions per
-cell. This runs a 6 x 6 grid over the same alpha range and over beta from 2e-5 (the
-paper's upper end) down to 5e-7, with 40 sessions per cell, plus one extra cell at
-alpha = 0.125, beta = 1e-5 because the authors quote a convergence time for it.
+cell. This runs a 10 x 7 grid with 100 sessions per cell: alpha from 0.025 to 0.25 in
+steps of 0.025, and beta from 2e-5 down to 2.5e-7. The cell alpha = 0.125, beta = 1e-5
+is the one for which the authors quote a convergence time.
 
 beta sets how long agents explore: epsilon_t = exp(-beta t), so halving beta doubles
 the time spent experimenting (and roughly doubles the run time of a session).
@@ -24,11 +24,11 @@ from ..stats import summarise
 from .common import run_cell, write_results
 
 NAME = "grid"
-ALPHAS = (0.025, 0.05, 0.1, 0.15, 0.2, 0.25)
-BETAS = (2e-5, 1e-5, 4e-6, 2e-6, 1e-6, 5e-7)
+ALPHAS = (0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25)
+BETAS = (2e-5, 1e-5, 4e-6, 2e-6, 1e-6, 5e-7, 2.5e-7)
 QUICK_ALPHAS = (0.05, 0.15, 0.25)
 QUICK_BETAS = (2e-5, 1e-5, 4e-6)
-MIDPOINT = (0.125, 1e-5)       # "the mid-point of our grid" in the authors' slides
+MIDPOINT = (0.125, 1e-5)       # the cell with a convergence time quoted in the authors' slides
 MAX_PERIODS = 60_000_000
 PAPER = {"midpoint_periods": 850_000, "delta_baseline": 0.85,
          "source": "Denicolo, FTC hearing slides presenting the paper "
@@ -42,10 +42,7 @@ def cell_label(alpha, beta):
 
 def cells(quick):
     alphas, betas = (QUICK_ALPHAS, QUICK_BETAS) if quick else (ALPHAS, BETAS)
-    out = [(a, b) for a in alphas for b in betas]
-    if not quick:
-        out.append(MIDPOINT)
-    return out
+    return [(a, b) for a in alphas for b in betas]
 
 
 def run_one(alpha, beta, n_sessions, seed0):
@@ -62,7 +59,7 @@ def run_one(alpha, beta, n_sessions, seed0):
 
 
 def run(out_dir, quick=False):
-    n = 8 if quick else 40
+    n = 8 if quick else 100
     out = Path(out_dir)
     done_rows, done_frames = {}, {}
     jp, cp = out / f"{NAME}.json", out / f"{NAME}_sessions.csv"

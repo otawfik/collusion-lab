@@ -51,9 +51,10 @@ def test_dqn_trains_independent_sessions_and_yields_valid_policies():
 def test_grid_cells_and_resume(tmp_path, monkeypatch):
     """The grid covers every (alpha, beta) pair once and an interrupted run is resumed."""
     from lab.experiments import grid
-    assert len(grid.cells(False)) == len(grid.ALPHAS) * len(grid.BETAS) + 1
+    assert len(grid.cells(False)) == len(grid.ALPHAS) * len(grid.BETAS)
     assert len(set(grid.cells(False))) == len(grid.cells(False))
     assert (0.15, 4e-6) in grid.cells(False) and (0.15, 4e-6) in grid.cells(True)
+    assert grid.MIDPOINT in grid.cells(False)
 
     calls = []
 
