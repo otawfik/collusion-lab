@@ -28,17 +28,33 @@ def run(out_dir, quick=False):
     n_tab = 12 if quick else 200
     env = build_env(Config())
     rows, frames, curves, saved = [], [], {}, {}
+    cache = Path(out_dir) / ".dqn_cache"
+    cache.mkdir(parents=True, exist_ok=True)
     for arm, memory, seed0 in (("DQN, one-period memory", 1, 6_000_000),
                                ("DQN, no memory", 0, 6_100_000)):
         Gs, lasts, ck = [], [], []
-        t = time.time()
+        wall = 0.0
         for b in range(batches):
-            out = train_dqn(env, per_batch, seed0 + b,
-                            DQNConfig(periods=periods, beta=beta, memory=memory))
+            # each finished batch is kept on disk, so an interrupted run resumes
+            cached = cache / f"mem{memory}_seed{seed0 + b}_T{periods}_n{per_batch}.npz"
+            if cached.exists():
+                z = np.load(cached)
+                out = {"G": z["G"], "last": z["last"], "ckpt_t": z["ckpt_t"].tolist(),
+                       "ckpt_G": list(z["ckpt_G"]), "ckpt_last": list(z["ckpt_last"])}
+                wall += float(z["wall"])
+            else:
+                t = time.time()
+                out = train_dqn(env, per_batch, seed0 + b,
+                                DQNConfig(periods=periods, beta=beta, memory=memory))
+                secs = time.time() - t
+                wall += secs
+                np.savez_compressed(cached, G=out["G"], last=out["last"], ckpt_t=out["ckpt_t"],
+                                    ckpt_G=np.stack(out["ckpt_G"]),
+                                    ckpt_last=np.stack(out["ckpt_last"]), wall=secs)
+                print(f"    [dqn] {arm}, batch {b + 1}/{batches}: {secs:.0f}s", flush=True)
             Gs.append(out["G"])
             lasts.append(out["last"])
             ck.append(out)
-        wall = time.time() - t
         G, last = np.concatenate(Gs), np.concatenate(lasts)
         n_sess = len(last)
         # learning curve of the greedy policy, and how much it still moves at the end
