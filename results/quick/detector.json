@@ -218,18 +218,18 @@
   },
   {
    "feature": "xcorr_lag0",
-   "auc_drop_mean": 0.0,
-   "auc_drop_std": 0.0
+   "auc_drop_mean": 4.44089e-17,
+   "auc_drop_std": 5.43896e-17
   },
   {
    "feature": "modal_share",
-   "auc_drop_mean": 0.0,
-   "auc_drop_std": 0.0
+   "auc_drop_mean": 1.66533e-17,
+   "auc_drop_std": 3.96429e-17
   },
   {
    "feature": "own_autocorr",
-   "auc_drop_mean": 0.0,
-   "auc_drop_std": 0.0
+   "auc_drop_mean": 1.66533e-17,
+   "auc_drop_std": 3.96429e-17
   },
   {
    "feature": "follow_cut",
@@ -250,6 +250,52 @@
    "feature": "rel_gap",
    "auc_drop_mean": 0.0,
    "auc_drop_std": 0.0
+  }
+ ],
+ "univariate_auc": [
+  {
+   "feature": "excursion_len",
+   "auc": 0.999132
+  },
+  {
+   "feature": "change_rate",
+   "auc": 0.994792
+  },
+  {
+   "feature": "modal_share",
+   "auc": 0.993707
+  },
+  {
+   "feature": "follow_cut",
+   "auc": 0.985894
+  },
+  {
+   "feature": "rel_gap",
+   "auc": 0.915365
+  },
+  {
+   "feature": "xcorr_lag0",
+   "auc": 0.87283
+  },
+  {
+   "feature": "own_autocorr",
+   "auc": 0.642361
+  },
+  {
+   "feature": "follow_cut_excess",
+   "auc": 0.583333
+  },
+  {
+   "feature": "price_median",
+   "auc": 0.559028
+  },
+  {
+   "feature": "price_mean",
+   "auc": 0.543403
+  },
+  {
+   "feature": "xcorr_lag1",
+   "auc": 0.509549
   }
  ],
  "feature_means_by_source": {

@@ -1,12 +1,13 @@
 {
  "seconds": {
-  "replication": 8.1,
-  "nfirms": 10.7,
-  "asymmetry": 2.9,
-  "shock": 7.2,
-  "policy": 11.8,
-  "dqn": 26.5,
-  "detector": 125.8
+  "replication": 6.4,
+  "nfirms": 9.5,
+  "asymmetry": 3.2,
+  "shock": 7.3,
+  "policy": 11.4,
+  "dqn": 19.6,
+  "detector": 27.1,
+  "grid": 5.1
  },
  "quick": true,
  "python": "3.12.16",

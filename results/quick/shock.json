@@ -234,7 +234,7 @@
    "punished_mean": 0.875,
    "punished_lo": 0.6875,
    "punished_hi": 1.0,
-   "policy_cells_changed_mean": 0.000833,
+   "policy_cells_changed_mean": 0.000833333,
    "policy_cells_changed_lo": 0.0,
    "policy_cells_changed_hi": 0.001806,
    "settle_periods_median": 0.0,

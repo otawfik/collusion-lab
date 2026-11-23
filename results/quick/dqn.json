@@ -28,8 +28,8 @@
    "periods": 12000,
    "beta": 0.0005,
    "converged_share": null,
-   "wall_seconds": 11.7,
-   "seconds_per_session": 1.95,
+   "wall_seconds": 10.5,
+   "seconds_per_session": 1.74,
    "policy_cells_changed_last_5pct_mean": 0.573704,
    "policy_cells_changed_last_5pct_lo": 0.442963,
    "policy_cells_changed_last_5pct_hi": 0.691852
@@ -61,8 +61,8 @@
    "periods": 12000,
    "beta": 0.0005,
    "converged_share": null,
-   "wall_seconds": 13.1,
-   "seconds_per_session": 2.18,
+   "wall_seconds": 7.7,
+   "seconds_per_session": 1.28,
    "policy_cells_changed_last_5pct_mean": 0.916667,
    "policy_cells_changed_last_5pct_lo": 0.75,
    "policy_cells_changed_last_5pct_hi": 1.0
@@ -123,7 +123,7 @@
    "returned_hi": 1.0,
    "converged_share": 1.0,
    "periods_mean": 1758587.583333,
-   "wall_seconds": 0.35
+   "wall_seconds": 0.32
   }
  ],
  "learning_curves": {

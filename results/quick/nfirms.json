@@ -27,7 +27,7 @@
    "returned_hi": 1.0,
    "converged_share": 1.0,
    "periods_mean": 1787191.125,
-   "wall_seconds": 0.94,
+   "wall_seconds": 1.2,
    "n_firms": 2,
    "max_periods": 10000000,
    "paper_delta": 0.85
@@ -58,7 +58,7 @@
    "returned_hi": 0.8125,
    "converged_share": 1.0,
    "periods_mean": 2997506.25,
-   "wall_seconds": 1.61,
+   "wall_seconds": 1.42,
    "n_firms": 3,
    "max_periods": 30000000,
    "paper_delta": 0.64
@@ -89,7 +89,7 @@
    "returned_hi": 0.0,
    "converged_share": 1.0,
    "periods_mean": 12407396.0,
-   "wall_seconds": 6.47,
+   "wall_seconds": 5.5,
    "n_firms": 4,
    "max_periods": 60000000,
    "paper_delta": 0.56
