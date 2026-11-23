@@ -28,6 +28,8 @@ def test_json_writer_handles_numpy_and_nan(tmp_path):
     out = to_jsonable({"a": np.float64(1.23456789), "b": np.arange(3), "c": float("nan"),
                        "d": np.bool_(True)})
     assert out == {"a": 1.234568, "b": [0, 1, 2], "c": None, "d": True}
+    # small magnitudes keep their value: beta = 2.5e-7 once came out as 0
+    assert to_jsonable({"beta": 2.5e-7, "z": 0.0}) == {"beta": 2.5e-7, "z": 0.0}
     json.dumps(out)
 
 
