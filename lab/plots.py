@@ -71,6 +71,39 @@ def replication(d, out):
     save(fig, out, "replication.png")
 
 
+def grid(d, out):
+    p = load(d, "grid")
+    alphas, betas = p["alphas"], p["betas"]
+    by = {(r["alpha"], r["beta"]): r for r in p["rows"]}
+    panels = (("delta_mean", "Profit gain Δ", "{:.2f}", 0.5, 1.0),
+              ("unprofitable_mean", "Share of sessions where undercutting\nis punished into a loss", "{:.2f}", 0.0, 1.0),
+              ("nash_on_path_mean", "Share of sessions where both strategies\nare best responses on the path", "{:.2f}", 0.0, 1.0))
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.6), sharey=True)
+    for ax, (key, title, fmt, lo, hi) in zip(axes, panels):
+        Z = np.array([[by[(a, b)][key] if (a, b) in by else np.nan for b in betas] for a in alphas])
+        ax.imshow(Z, cmap="Blues", vmin=lo, vmax=hi, aspect="auto", origin="lower")
+        for i in range(len(alphas)):
+            for j in range(len(betas)):
+                if not np.isnan(Z[i, j]):
+                    dark = (Z[i, j] - lo) / (hi - lo) > 0.6
+                    ax.text(j, i, fmt.format(Z[i, j]), ha="center", va="center", fontsize=8,
+                            color="white" if dark else INK)
+        ax.set_xticks(range(len(betas)), [f"{b:g}" for b in betas], rotation=45, ha="right")
+        ax.set_yticks(range(len(alphas)), [f"{a:g}" for a in alphas])
+        ax.set_xlabel("β (smaller = more exploration)")
+        ax.set_title(title)
+        ax.grid(False)
+        if (0.15, 4e-6) in by:                                  # the paper's baseline cell
+            i, j = alphas.index(0.15), betas.index(4e-6)
+            ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, ec=ORANGE, lw=2))
+    axes[0].set_ylabel("learning rate α")
+    fig.suptitle(f"{p['sessions_per_cell']} sessions per cell; orange box = baseline (α = 0.15, β = 4e-6)",
+                 fontsize=10, color=MUTED, y=0.02, va="bottom")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(Path(out) / "grid.png", dpi=150)
+    plt.close(fig)
+
+
 def nfirms(d, out):
     p = load(d, "nfirms")
     fig, ax = plt.subplots(figsize=(5.5, 3.6))
@@ -186,7 +219,7 @@ def main(argv=None):
     argv = argv or sys.argv[1:]
     d, out = argv[0], argv[1]
     Path(out).mkdir(parents=True, exist_ok=True)
-    for f in (replication, nfirms, asymmetry, shock, policy, dqn, detector):
+    for f in (replication, grid, nfirms, asymmetry, shock, policy, dqn, detector):
         if (Path(d) / f"{f.__name__}.json").exists():
             f(d, out)
             print("wrote", Path(out) / f"{f.__name__}.png")

@@ -58,6 +58,30 @@ def main(argv=None):
                    f"Mean periods to convergence: {p['rows'][0]['periods_mean']:,.0f}. "
                    f"Sessions ending at a symmetric price pair: {100 * p['baseline_symmetric_share']:.0f}%; "
                    f"ending in a cycle longer than one period: {100 * p['rows'][0]['cycle_share']:.0f}%.")
+    p = load(d, "grid")
+    if p:
+        by = {(r["alpha"], r["beta"]): r for r in p["rows"]}
+        done = "" if p.get("complete", True) else f" (run incomplete: {len(p['rows'])} cells)"
+        out.append(f"\n### Learning-rate / exploration grid ({p['sessions_per_cell']} sessions per cell){done}\n")
+        for key, title, fmt in (("delta_mean", "Profit gain Δ", "{:.2f}"),
+                                ("periods_mean", "Mean periods to convergence (millions)", None),
+                                ("unprofitable_mean", "Share of sessions where the deviation is unprofitable", "{:.2f}"),
+                                ("nash_on_path_mean", "Share of sessions where both strategies are best responses on the path", "{:.2f}")):
+            out.append(f"\n{title}\n")
+            body = []
+            for a in p["alphas"]:
+                cells = []
+                for b in p["betas"]:
+                    r = by.get((a, b))
+                    v = None if r is None else r.get(key)
+                    cells.append("" if v is None else (f"{v / 1e6:.2f}" if fmt is None else fmt.format(v)))
+                body.append([f"α = {a:g}"] + cells)
+            out.append(table([""] + [f"β = {b:g}" for b in p["betas"]], body))
+        m = by.get(tuple(p["midpoint"]))
+        if m:
+            ref = p["paper_reference"]
+            out.append(f"\nAt α = {p['midpoint'][0]:g}, β = {p['midpoint'][1]:g}: {m['periods_mean']:,.0f} mean periods to "
+                       f"convergence here, against {ref['midpoint_periods']:,} quoted in the authors' slides.")
     p = load(d, "nfirms")
     if p:
         out.append("\n### (a) Number of firms\n")
