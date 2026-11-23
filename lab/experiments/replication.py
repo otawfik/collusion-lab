@@ -13,7 +13,8 @@ import numpy as np
 import pandas as pd
 
 from ..qlearn import initial_q, learn
-from ..session import Config, build_env
+from ..session import Config, build_env, equilibrium_check
+from ..stats import summarise
 from .common import bench_dict, run_cell, write_results
 
 NAME = "replication"
@@ -54,6 +55,18 @@ def run(out_dir, quick=False):
         rows.append(res["row"])
         frames.append(res["frame"])
         paths[label] = res["paths"]
+        if cfg.memory == 1:
+            # are the learned strategies best responses to each other?
+            eq = equilibrium_check(res["env"], res["out"]["G"], res["out"]["last"])
+            row, loss = res["row"], eq["loss_path"].mean(axis=1)
+            row.update(summarise(eq["nash_on_path"].astype(float), "nash_on_path"))
+            row.update(summarise(eq["nash_all"].astype(float), "nash_all"))
+            row.update(summarise(loss, "loss_path"))
+            row.update(summarise(eq["share_optimal"].mean(axis=1), "share_optimal"))
+            row["loss_path_not_nash_mean"] = (float(loss[~eq["nash_on_path"]].mean())
+                                              if (~eq["nash_on_path"]).any() else None)
+            res["frame"]["nash_on_path"] = eq["nash_on_path"].astype(int)
+            res["frame"]["loss_path"] = loss
         if label == "baseline":
             env0 = res["env"]
             f = res["frame"]
