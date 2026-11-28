@@ -4,8 +4,8 @@ import pytest
 
 from lab.experiments.common import run_cell
 from lab.experiments.replication import table_one
-from lab.session import (Config, build_env, equilibrium_check, paper_equilibrium_check,
-                         run_sessions)
+from lab.session import (Config, best_response_play, build_env, equilibrium_check,
+                         paper_equilibrium_check, run_sessions)
 
 ENV = build_env(Config())
 M, D, EPI = ENV.m, ENV.cfg.delta, ENV.EPI
@@ -194,3 +194,28 @@ def test_table_one_groups_sessions_by_cycle_length():
     assert t["here"]["delta_mean"] == pytest.approx([0.8, 0.6, 0.7, 0.4, 0.2, 0.5, 0.8])
     assert t["here"]["eq_on_path"] == pytest.approx([1.0, 0.0, 0.5, 0.0, 0.0, 0.25, 1.0])
     assert len(t["columns"]) == len(t["paper"]["frequency"]) == 7
+
+
+def test_best_response_play_against_a_rival_who_never_reacts():
+    """Against unconditional HI the best reply is the static best response, for ever."""
+    bp = best_response_play(ENV, constant(HI), [joint(HI, HI)])
+    br = ENV.BR[0, joint(HI, HI)]
+    assert bp["own_profit"][0] == pytest.approx(EPI[joint(br, HI), 0])
+    assert bp["rival_profit"][0] == pytest.approx(EPI[joint(br, HI), 1])
+    assert bp["own_profit_learned"][0] == pytest.approx(EPI[joint(HI, HI), 0])
+    assert not bp["same_path"][0] and bp["periods_to_settle"][0] <= 1
+
+
+def test_best_response_play_stays_put_in_an_equilibrium():
+    for G, start in ((constant(A_STAR), joint(A_STAR, A_STAR)), (grim(A_STAR), joint(HI, HI))):
+        bp = best_response_play(ENV, G, [start])
+        assert bp["same_path"][0]
+        assert bp["own_profit"][0] == pytest.approx(bp["own_profit_learned"][0])
+
+
+def test_best_response_play_agrees_with_the_exact_test_on_trained_sessions(trained):
+    env, out = trained
+    bp = best_response_play(env, out["G"], out["last"])
+    eq = equilibrium_check(env, out["G"], out["last"])
+    # an agent already best responding on the path has no reason to leave it
+    assert bp["same_path"][eq["loss_path"][:, 0] < 1e-8].all()

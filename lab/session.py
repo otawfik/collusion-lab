@@ -389,6 +389,127 @@ def equilibrium_check(env: Env, G, last, tol=1e-12, max_iter=5000, eps=1e-8):
             "nash_on_path": (lp < eps).all(axis=1), "nash_all": (lm < eps).all(axis=1)}
 
 
+# ------------------------------------------------------- what the best response looks like
+@njit(cache=True)
+def _exploit_one(G, last, EPI, m, delta, agent, tol, max_iter):
+    """Play `agent`'s exact best response against the rivals' learned strategies.
+
+    Starts from the first state of the learned limit cycle. Returns the long-run
+    per-period profit of the agent and (averaged) of its rivals on the cycle that play
+    settles into, the same two numbers on the learned cycle, the number of periods
+    before the new cycle starts, and whether the new cycle is the learned one.
+    """
+    n, S = G.shape
+    pw = 1
+    for _ in range(agent):
+        pw *= m
+    nxt = np.empty(S, dtype=np.int64)
+    for s in range(S):
+        nxt[s] = _step(G, s, m)
+    v = np.zeros(S)
+    new = np.empty(S)
+    pol = np.empty(S, dtype=np.int64)
+    for _ in range(max_iter):
+        diff = 0.0
+        for s in range(S):
+            base = nxt[s] - G[agent, s] * pw
+            best = -1e300
+            for a in range(m):
+                j = base + a * pw
+                q = EPI[j, agent] + delta * v[j]
+                if q > best:
+                    best = q
+            new[s] = best
+            d = abs(best - v[s])
+            if d > diff:
+                diff = d
+        v[:] = new
+        if diff < tol:
+            break
+    for s in range(S):
+        base = nxt[s] - G[agent, s] * pw
+        # keep the learned price whenever it is optimal, otherwise the lowest optimal price
+        keep = EPI[nxt[s], agent] + delta * v[nxt[s]]
+        pol[s] = G[agent, s]
+        if v[s] - keep > 1e-9 * abs(v[s]):
+            best = -1e300
+            for a in range(m):
+                j = base + a * pw
+                q = EPI[j, agent] + delta * v[j]
+                if q > best + 1e-12:
+                    best = q
+                    pol[s] = a
+    cyc = limit_cycle(G, last, m)
+    old_own = 0.0
+    old_riv = 0.0
+    for t in range(cyc.shape[0]):
+        old_own += EPI[cyc[t], agent] / cyc.shape[0]
+        for i in range(n):
+            if i != agent:
+                old_riv += EPI[cyc[t], i] / (cyc.shape[0] * (n - 1))
+    seen = np.full(S, -1, dtype=np.int64)
+    path = np.empty(S + 1, dtype=np.int64)
+    s = cyc[cyc.shape[0] - 1]             # the state from which cyc[0] is played
+    t = 0
+    while seen[s] < 0:
+        seen[s] = t
+        path[t] = s
+        s = nxt[s] + (pol[s] - G[agent, s]) * pw
+        t += 1
+    start = seen[s]
+    L = t - start
+    new_own = 0.0
+    new_riv = 0.0
+    same = L == cyc.shape[0]
+    for u in range(start, t):
+        j = path[u]
+        new_own += EPI[j, agent] / L
+        for i in range(n):
+            if i != agent:
+                new_riv += EPI[j, i] / (L * (n - 1))
+        found = False
+        for w in range(cyc.shape[0]):
+            if cyc[w] == j:
+                found = True
+        if not found:
+            same = False
+    return new_own, new_riv, old_own, old_riv, start, same
+
+
+@njit(parallel=True, cache=True)
+def _exploit_many(G_all, last, EPI, m, delta, agent, tol, max_iter):
+    n_sess = G_all.shape[0]
+    out = np.empty((n_sess, 5))
+    same = np.empty(n_sess, dtype=np.bool_)
+    for k in prange(n_sess):
+        a, b, c, d, e, f = _exploit_one(G_all[k].astype(np.int64), last[k], EPI, m, delta,
+                                        agent, tol, max_iter)
+        out[k, 0] = a
+        out[k, 1] = b
+        out[k, 2] = c
+        out[k, 3] = d
+        out[k, 4] = e
+        same[k] = f
+    return out, same
+
+
+def best_response_play(env: Env, G, last, agent=0, tol=1e-12, max_iter=5000):
+    """What happens if one agent switches to its exact best response for good.
+
+    The rivals keep their learned strategies. Per session:
+      own_profit, rival_profit            long-run per-period profit once play has settled
+      own_profit_learned, rival_profit_learned   the same on the learned path
+      periods_to_settle                   periods before the new cycle starts
+      same_path                           play stays on (or returns to) the learned cycle
+    """
+    assert env.cfg.memory == 1, "needs agents that condition on past prices"
+    out, same = _exploit_many(np.asarray(G), np.asarray(last, dtype=np.int64), env.EPI, env.m,
+                              env.cfg.delta, agent, tol, max_iter)
+    return {"own_profit": out[:, 0], "rival_profit": out[:, 1], "own_profit_learned": out[:, 2],
+            "rival_profit_learned": out[:, 3], "periods_to_settle": out[:, 4].astype(np.int64),
+            "same_path": same}
+
+
 # ------------------------------------------------- equilibrium check, the paper's definition
 @njit(cache=True)
 def _paper_eq_one(G, last, EPI, m, delta, tol, max_iter, eps):
