@@ -1,16 +1,16 @@
 {
  "seconds": {
-  "replication": 6.4,
-  "nfirms": 9.5,
-  "asymmetry": 3.2,
-  "shock": 7.3,
-  "policy": 11.4,
-  "dqn": 19.6,
-  "detector": 27.1,
-  "grid": 5.1
+  "replication": 14.1,
+  "grid": 7.8,
+  "nfirms": 21.6,
+  "asymmetry": 4.7,
+  "shock": 9.3,
+  "policy": 16.7,
+  "dqn": 71.0,
+  "detector": 68.1
  },
  "quick": true,
- "python": "3.12.16",
+ "python": "3.14.3",
  "machine": "arm64",
  "system": "Darwin"
 }
