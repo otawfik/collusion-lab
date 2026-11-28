@@ -1,12 +1,12 @@
 {
  "seconds": {
   "grid": 27688.2,
-  "replication": 1003.7,
+  "replication": 156.5,
   "dqn": 3698.3,
   "detector": 66.8
  },
  "quick": false,
- "python": "3.12.16",
+ "python": "3.14.3",
  "machine": "arm64",
  "system": "Darwin"
 }

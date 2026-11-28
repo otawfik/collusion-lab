@@ -78,7 +78,35 @@
    "returned_hi": 0.994,
    "converged_share": 1.0,
    "periods_mean": 1870938.62,
-   "wall_seconds": 359.67,
+   "periods_to_last_change_mean": 1770938.62,
+   "wall_seconds": 45.61,
+   "alpha": 0.15,
+   "beta": 4e-06,
+   "discount": 0.95,
+   "memory": 1,
+   "eq_paper_mean": 0.498,
+   "eq_paper_lo": 0.467,
+   "eq_paper_hi": 0.529,
+   "eq_paper_any_agent_mean": 0.823,
+   "eq_paper_any_agent_lo": 0.799,
+   "eq_paper_any_agent_hi": 0.846,
+   "q_loss_path_mean": 0.001853,
+   "q_loss_path_lo": 0.001655,
+   "q_loss_path_hi": 0.002067,
+   "q_loss_all_mean": 0.017893,
+   "q_loss_all_lo": 0.017524,
+   "q_loss_all_hi": 0.018278,
+   "share_states_eq_mean": 0.126227,
+   "share_states_eq_lo": 0.121875,
+   "share_states_eq_hi": 0.130684,
+   "paper": {
+    "delta": 0.849,
+    "eq_on_path": 0.505,
+    "q_loss_path": 0.002,
+    "q_loss_all": 0.018,
+    "unprofitable": 0.936
+   },
+   "paper_source": "Calvano et al. (2020), AER 110(10), Table I; Calvano et al. (2020), online appendix, Table A5 (row n = 2; 'IC' is the share of sessions in which the deviation is unprofitable)",
    "nash_on_path_mean": 0.003,
    "nash_on_path_lo": 0.0,
    "nash_on_path_hi": 0.007,
@@ -91,7 +119,17 @@
    "share_optimal_mean": 0.14466,
    "share_optimal_lo": 0.141471,
    "share_optimal_hi": 0.147971,
-   "loss_path_not_nash_mean": 0.13047
+   "loss_path_not_nash_mean": 0.13047,
+   "br_own_profit_pct_mean": 17.675742,
+   "br_own_profit_pct_lo": 17.029518,
+   "br_own_profit_pct_hi": 18.332958,
+   "br_rival_profit_pct_mean": -27.474707,
+   "br_rival_profit_pct_lo": -28.44406,
+   "br_rival_profit_pct_hi": -26.544974,
+   "br_leaves_path_mean": 0.937,
+   "br_leaves_path_lo": 0.922,
+   "br_leaves_path_hi": 0.952,
+   "br_periods_to_settle_median": 3.0
   },
   {
    "label": "no memory",
@@ -119,7 +157,27 @@
    "returned_hi": 1.0,
    "converged_share": 1.0,
    "periods_mean": 1946209.808,
-   "wall_seconds": 182.07
+   "periods_to_last_change_mean": 1846209.808,
+   "wall_seconds": 18.96,
+   "alpha": 0.15,
+   "beta": 4e-06,
+   "discount": 0.95,
+   "memory": 0,
+   "eq_paper_mean": 0.0,
+   "eq_paper_lo": 0.0,
+   "eq_paper_hi": 0.0,
+   "eq_paper_any_agent_mean": 0.0,
+   "eq_paper_any_agent_lo": 0.0,
+   "eq_paper_any_agent_hi": 0.0,
+   "q_loss_path_mean": 0.008369,
+   "q_loss_path_lo": 0.008159,
+   "q_loss_path_hi": 0.008574,
+   "q_loss_all_mean": 0.008369,
+   "q_loss_all_lo": 0.008159,
+   "q_loss_all_hi": 0.008574,
+   "share_states_eq_mean": 0.0,
+   "share_states_eq_lo": 0.0,
+   "share_states_eq_hi": 0.0
   },
   {
    "label": "myopic (delta=0)",
@@ -147,7 +205,31 @@
    "returned_hi": 0.692,
    "converged_share": 1.0,
    "periods_mean": 2160142.69,
-   "wall_seconds": 257.92,
+   "periods_to_last_change_mean": 2060142.69,
+   "wall_seconds": 24.97,
+   "alpha": 0.15,
+   "beta": 4e-06,
+   "discount": 0.0,
+   "memory": 1,
+   "eq_paper_mean": 0.056,
+   "eq_paper_lo": 0.036,
+   "eq_paper_hi": 0.076,
+   "eq_paper_any_agent_mean": 0.078,
+   "eq_paper_any_agent_lo": 0.054,
+   "eq_paper_any_agent_hi": 0.102,
+   "q_loss_path_mean": 0.009953,
+   "q_loss_path_lo": 0.009433,
+   "q_loss_path_hi": 0.010488,
+   "q_loss_all_mean": 0.020926,
+   "q_loss_all_lo": 0.020794,
+   "q_loss_all_hi": 0.02106,
+   "share_states_eq_mean": 0.116036,
+   "share_states_eq_lo": 0.114124,
+   "share_states_eq_hi": 0.117938,
+   "paper": {
+    "delta": 0.21
+   },
+   "paper_source": "Calvano et al. (2020), AER 110(10), Section 4.1 and Figure 3: below delta = 0.35 'the average profit gain turns back up as delta decreases further ... At any rate, the profit gain remains small'. The text gives no number for delta = 0. 0.21 is read from the figure as shipped in the package (AER_paper_Rscripts/figure_3/figure_3.pdf, a vector file): the curve starts at y = 89.43 on an axis with 0.2 at y = 87.20 and 0.4 at y = 123.79, which is 0.212. Read the same way the curve gives 0.165 at delta = 0.35 and 0.849 at delta = 0.95, the two values the paper states in words",
    "nash_on_path_mean": 0.056,
    "nash_on_path_lo": 0.036,
    "nash_on_path_hi": 0.076,
@@ -160,7 +242,17 @@
    "share_optimal_mean": 0.189996,
    "share_optimal_lo": 0.187911,
    "share_optimal_hi": 0.192107,
-   "loss_path_not_nash_mean": 0.010543
+   "loss_path_not_nash_mean": 0.010543,
+   "br_own_profit_pct_mean": 1.620096,
+   "br_own_profit_pct_lo": 0.999425,
+   "br_own_profit_pct_hi": 2.233433,
+   "br_rival_profit_pct_mean": -6.649121,
+   "br_rival_profit_pct_lo": -7.057044,
+   "br_rival_profit_pct_hi": -6.246007,
+   "br_leaves_path_mean": 0.934,
+   "br_leaves_path_lo": 0.91195,
+   "br_leaves_path_hi": 0.956,
+   "br_periods_to_settle_median": 1.0
   },
   {
    "label": "no memory, myopic",
@@ -188,7 +280,210 @@
    "returned_hi": 0.778,
    "converged_share": 1.0,
    "periods_mean": 2013409.89,
-   "wall_seconds": 124.76
+   "periods_to_last_change_mean": 1913409.89,
+   "wall_seconds": 23.92,
+   "alpha": 0.15,
+   "beta": 4e-06,
+   "discount": 0.0,
+   "memory": 0,
+   "eq_paper_mean": 0.222,
+   "eq_paper_lo": 0.186,
+   "eq_paper_hi": 0.26,
+   "eq_paper_any_agent_mean": 0.306,
+   "eq_paper_any_agent_lo": 0.266,
+   "eq_paper_any_agent_hi": 0.348,
+   "q_loss_path_mean": 0.011512,
+   "q_loss_path_lo": 0.010514,
+   "q_loss_path_hi": 0.012563,
+   "q_loss_all_mean": 0.011512,
+   "q_loss_all_lo": 0.010514,
+   "q_loss_all_hi": 0.012563,
+   "share_states_eq_mean": 0.222,
+   "share_states_eq_lo": 0.186,
+   "share_states_eq_hi": 0.26
+  },
+  {
+   "label": "myopic (delta=0.35)",
+   "n_sessions": 500,
+   "delta_mean": 0.159972,
+   "delta_lo": 0.147494,
+   "delta_hi": 0.172182,
+   "price_mean": 1.522651,
+   "cs_mean": 0.670075,
+   "cs_lo": 0.666631,
+   "cs_hi": 0.673687,
+   "cs_vs_nash_pct_mean": -6.296069,
+   "cs_vs_nash_pct_lo": -6.777659,
+   "cs_vs_nash_pct_hi": -5.790852,
+   "cycle_share": 0.722,
+   "deviation_share": 0.612,
+   "punished_mean": 0.408,
+   "punished_lo": 0.366,
+   "punished_hi": 0.45,
+   "unprofitable_mean": 0.39,
+   "unprofitable_lo": 0.348,
+   "unprofitable_hi": 0.434,
+   "returned_mean": 0.606,
+   "returned_lo": 0.564,
+   "returned_hi": 0.65,
+   "converged_share": 1.0,
+   "periods_mean": 2491621.84,
+   "periods_to_last_change_mean": 2391621.84,
+   "wall_seconds": 29.36,
+   "alpha": 0.15,
+   "beta": 4e-06,
+   "discount": 0.35,
+   "memory": 1,
+   "eq_paper_mean": 0.24,
+   "eq_paper_lo": 0.204,
+   "eq_paper_hi": 0.278,
+   "eq_paper_any_agent_mean": 0.41,
+   "eq_paper_any_agent_lo": 0.368,
+   "eq_paper_any_agent_hi": 0.454,
+   "q_loss_path_mean": 0.011084,
+   "q_loss_path_lo": 0.010001,
+   "q_loss_path_hi": 0.012104,
+   "q_loss_all_mean": 0.040001,
+   "q_loss_all_lo": 0.039465,
+   "q_loss_all_hi": 0.040534,
+   "share_states_eq_mean": 0.134613,
+   "share_states_eq_lo": 0.127298,
+   "share_states_eq_hi": 0.141964,
+   "paper": {
+    "delta": 0.16
+   },
+   "paper_source": "Calvano et al. (2020), AER 110(10), Section 4.1: 'when delta = 0.35 it has already dropped from over 80% to a modest 16%'",
+   "nash_on_path_mean": 0.094,
+   "nash_on_path_lo": 0.07,
+   "nash_on_path_hi": 0.12,
+   "nash_all_mean": 0.0,
+   "nash_all_lo": 0.0,
+   "nash_all_hi": 0.0,
+   "loss_path_mean": 0.025783,
+   "loss_path_lo": 0.023875,
+   "loss_path_hi": 0.027597,
+   "share_optimal_mean": 0.207022,
+   "share_optimal_lo": 0.200987,
+   "share_optimal_hi": 0.213298,
+   "loss_path_not_nash_mean": 0.028458,
+   "br_own_profit_pct_mean": 17.790636,
+   "br_own_profit_pct_lo": 16.231232,
+   "br_own_profit_pct_hi": 19.372171,
+   "br_rival_profit_pct_mean": -4.184902,
+   "br_rival_profit_pct_lo": -5.115541,
+   "br_rival_profit_pct_hi": -3.222405,
+   "br_leaves_path_mean": 0.844,
+   "br_leaves_path_lo": 0.812,
+   "br_leaves_path_hi": 0.874,
+   "br_periods_to_settle_median": 2.0
+  },
+  {
+   "label": "no memory, myopic, alpha=0.25, beta=1e-4",
+   "n_sessions": 1000,
+   "delta_mean": 0.177191,
+   "delta_lo": 0.167407,
+   "delta_hi": 0.187454,
+   "price_mean": 1.525152,
+   "cs_mean": 0.666977,
+   "cs_lo": 0.664165,
+   "cs_hi": 0.669664,
+   "cs_vs_nash_pct_mean": -6.729234,
+   "cs_vs_nash_pct_lo": -7.122527,
+   "cs_vs_nash_pct_hi": -6.353542,
+   "cycle_share": 0.0,
+   "deviation_share": 0.604,
+   "punished_mean": 0.0,
+   "punished_lo": 0.0,
+   "punished_hi": 0.0,
+   "unprofitable_mean": 0.0,
+   "unprofitable_lo": 0.0,
+   "unprofitable_hi": 0.0,
+   "returned_mean": 0.604,
+   "returned_lo": 0.574,
+   "returned_hi": 0.634,
+   "converged_share": 1.0,
+   "periods_mean": 172736.398,
+   "periods_to_last_change_mean": 72736.398,
+   "wall_seconds": 3.15,
+   "alpha": 0.25,
+   "beta": 0.0001,
+   "discount": 0.0,
+   "memory": 0,
+   "eq_paper_mean": 0.303,
+   "eq_paper_lo": 0.275,
+   "eq_paper_hi": 0.331,
+   "eq_paper_any_agent_mean": 0.503,
+   "eq_paper_any_agent_lo": 0.472,
+   "eq_paper_any_agent_hi": 0.533025,
+   "q_loss_path_mean": 0.007552,
+   "q_loss_path_lo": 0.006991,
+   "q_loss_path_hi": 0.008124,
+   "q_loss_all_mean": 0.007552,
+   "q_loss_all_lo": 0.006991,
+   "q_loss_all_hi": 0.008124,
+   "share_states_eq_mean": 0.303,
+   "share_states_eq_lo": 0.275,
+   "share_states_eq_hi": 0.331,
+   "paper": {
+    "delta": 0.185,
+    "eq_on_path": 0.273,
+    "q_loss_all": 0.013
+   },
+   "paper_source": "Calvano et al. (2020), online appendix, Table A1 and Section A4.1 (k = 0, discount factor 0, alpha = 0.25; profit gain 'less than 20%', equilibrium 'in slightly more than a quarter of the sessions', Q-loss 'less than 2%'); three-decimal values from AER_online_appendix_Rscripts/table_A1/table_A1.txt in the package"
+  },
+  {
+   "label": "no memory, myopic, alpha=0.25, beta=1e-3",
+   "n_sessions": 1000,
+   "delta_mean": 0.178402,
+   "delta_lo": 0.16712,
+   "delta_hi": 0.1897,
+   "price_mean": 1.525907,
+   "cs_mean": 0.666374,
+   "cs_lo": 0.663222,
+   "cs_hi": 0.669485,
+   "cs_vs_nash_pct_mean": -6.813589,
+   "cs_vs_nash_pct_lo": -7.25434,
+   "cs_vs_nash_pct_hi": -6.378518,
+   "cycle_share": 0.0,
+   "deviation_share": 0.602,
+   "punished_mean": 0.0,
+   "punished_lo": 0.0,
+   "punished_hi": 0.0,
+   "unprofitable_mean": 0.0,
+   "unprofitable_lo": 0.0,
+   "unprofitable_hi": 0.0,
+   "returned_mean": 0.602,
+   "returned_lo": 0.572,
+   "returned_hi": 0.633,
+   "converged_share": 1.0,
+   "periods_mean": 105025.066,
+   "periods_to_last_change_mean": 5025.066,
+   "wall_seconds": 1.47,
+   "alpha": 0.25,
+   "beta": 0.001,
+   "discount": 0.0,
+   "memory": 0,
+   "eq_paper_mean": 0.286,
+   "eq_paper_lo": 0.258,
+   "eq_paper_hi": 0.314,
+   "eq_paper_any_agent_mean": 0.489,
+   "eq_paper_any_agent_lo": 0.458,
+   "eq_paper_any_agent_hi": 0.519,
+   "q_loss_path_mean": 0.008346,
+   "q_loss_path_lo": 0.007718,
+   "q_loss_path_hi": 0.008982,
+   "q_loss_all_mean": 0.008346,
+   "q_loss_all_lo": 0.007718,
+   "q_loss_all_hi": 0.008982,
+   "share_states_eq_mean": 0.286,
+   "share_states_eq_lo": 0.258,
+   "share_states_eq_hi": 0.314,
+   "paper": {
+    "delta": 0.185,
+    "eq_on_path": 0.273,
+    "q_loss_all": 0.013
+   },
+   "paper_source": "Calvano et al. (2020), online appendix, Table A1 and Section A4.1 (k = 0, discount factor 0, alpha = 0.25; profit gain 'less than 20%', equilibrium 'in slightly more than a quarter of the sessions', Q-loss 'less than 2%'); three-decimal values from AER_online_appendix_Rscripts/table_A1/table_A1.txt in the package"
   }
  ],
  "baseline_price_hist": {
@@ -228,6 +523,167 @@
   ]
  },
  "baseline_symmetric_share": 0.357,
+ "table_I": {
+  "columns": [
+   "1, symmetric",
+   "1, asymmetric",
+   "1",
+   "2",
+   "3 or more",
+   "all",
+   "Nash"
+  ],
+  "here": {
+   "frequency": [
+    0.286,
+    0.343,
+    0.629,
+    0.242,
+    0.129,
+    1.0,
+    0.498
+   ],
+   "delta_mean": [
+    0.867302,
+    0.861565,
+    0.864173,
+    0.84,
+    0.778045,
+    0.847213,
+    0.853741
+   ],
+   "delta_sd": [
+    0.108634,
+    0.114217,
+    0.11175,
+    0.100688,
+    0.121123,
+    0.114068,
+    0.109363
+   ],
+   "eq_on_path": [
+    0.755245,
+    0.632653,
+    0.688394,
+    0.264463,
+    0.007752,
+    0.498,
+    1.0
+   ],
+   "q_loss_path_mean": [
+    0.000911767,
+    0.001154,
+    0.001044,
+    0.002339,
+    0.004886,
+    0.001853,
+    1.41078e-14
+   ],
+   "q_loss_path_sd": [
+    0.002197,
+    0.002131,
+    0.002164,
+    0.003979,
+    0.004663,
+    0.003352,
+    7.53167e-16
+   ],
+   "q_loss_all_mean": [
+    0.017491,
+    0.01731,
+    0.017393,
+    0.018595,
+    0.019014,
+    0.017893,
+    0.017042
+   ],
+   "q_loss_all_sd": [
+    0.005977,
+    0.00569,
+    0.005823,
+    0.006254,
+    0.00572,
+    0.005954,
+    0.005666
+   ]
+  },
+  "paper": {
+   "frequency": [
+    0.277,
+    0.366,
+    0.643,
+    0.238,
+    0.119,
+    1.0,
+    0.505
+   ],
+   "delta_mean": [
+    0.866,
+    0.855,
+    0.86,
+    0.846,
+    0.793,
+    0.849,
+    0.854
+   ],
+   "delta_sd": [
+    0.115,
+    0.114,
+    0.114,
+    0.104,
+    0.097,
+    0.112,
+    0.108
+   ],
+   "eq_on_path": [
+    0.686,
+    0.661,
+    0.672,
+    0.294,
+    0.025,
+    0.505,
+    1.0
+   ],
+   "q_loss_path_mean": [
+    0.001,
+    0.001,
+    0.001,
+    0.002,
+    0.004,
+    0.002,
+    0.0
+   ],
+   "q_loss_path_sd": [
+    0.002,
+    0.004,
+    0.003,
+    0.003,
+    0.006,
+    0.004,
+    0.0
+   ],
+   "q_loss_all_mean": [
+    0.018,
+    0.018,
+    0.018,
+    0.018,
+    0.018,
+    0.018,
+    0.018
+   ],
+   "q_loss_all_sd": [
+    0.006,
+    0.007,
+    0.006,
+    0.006,
+    0.006,
+    0.006,
+    0.006
+   ]
+  },
+  "source": "Calvano et al. (2020), AER 110(10), Table I"
+ },
+ "equilibrium_test": "For each agent the 'true' Q-matrix is computed 'under the assumption that the rival uses his limit strategy'; the package (QL_routines.f90, computeQCell) evaluates each cell as: play that price once in that state, after which every agent, the deviator included, follows its own limit strategy. An agent is best responding in a state if its limit price attains the row maximum (EquilibriumCheck.f90), and a session is a Nash equilibrium if this holds for all agents in all states of the limit path. The Q-loss is (max - Q of the limit price) / |max| (QGapToMaximum.f90).",
  "impulse_response": {
   "baseline": {
    "tau": [
@@ -1016,16 +1472,610 @@
      1.570354
     ]
    ]
+  },
+  "myopic (delta=0.35)": {
+   "tau": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "dev_mean": [
+    [
+     1.53434,
+     1.534467
+    ],
+    [
+     1.50319,
+     1.537759
+    ],
+    [
+     1.48179,
+     1.477105
+    ],
+    [
+     1.513574,
+     1.516359
+    ],
+    [
+     1.535227,
+     1.533454
+    ],
+    [
+     1.539785,
+     1.537886
+    ],
+    [
+     1.531048,
+     1.527249
+    ],
+    [
+     1.538139,
+     1.539532
+    ],
+    [
+     1.530162,
+     1.527123
+    ],
+    [
+     1.538392,
+     1.535986
+    ],
+    [
+     1.532567,
+     1.532947
+    ],
+    [
+     1.536746,
+     1.53624
+    ],
+    [
+     1.530288,
+     1.525856
+    ],
+    [
+     1.544597,
+     1.54447
+    ],
+    [
+     1.532061,
+     1.527629
+    ],
+    [
+     1.533201,
+     1.533834
+    ],
+    [
+     1.536619,
+     1.535986
+    ],
+    [
+     1.536746,
+     1.534214
+    ],
+    [
+     1.526869,
+     1.52459
+    ],
+    [
+     1.542571,
+     1.543331
+    ],
+    [
+     1.533201,
+     1.529275
+    ]
+   ],
+   "base_mean": [
+    [
+     1.53434,
+     1.534467
+    ],
+    [
+     1.543204,
+     1.537759
+    ],
+    [
+     1.533074,
+     1.533074
+    ],
+    [
+     1.536873,
+     1.535227
+    ],
+    [
+     1.534973,
+     1.531428
+    ],
+    [
+     1.5351,
+     1.535227
+    ],
+    [
+     1.533074,
+     1.533834
+    ],
+    [
+     1.53586,
+     1.530415
+    ],
+    [
+     1.53358,
+     1.534214
+    ],
+    [
+     1.541178,
+     1.536999
+    ],
+    [
+     1.536113,
+     1.535227
+    ],
+    [
+     1.533327,
+     1.533707
+    ],
+    [
+     1.532821,
+     1.531428
+    ],
+    [
+     1.538392,
+     1.532567
+    ],
+    [
+     1.530541,
+     1.531681
+    ],
+    [
+     1.538139,
+     1.538645
+    ],
+    [
+     1.539405,
+     1.534593
+    ],
+    [
+     1.535733,
+     1.534087
+    ],
+    [
+     1.532061,
+     1.531681
+    ],
+    [
+     1.535606,
+     1.531428
+    ],
+    [
+     1.532314,
+     1.535353
+    ]
+   ]
+  },
+  "no memory, myopic, alpha=0.25, beta=1e-4": {
+   "tau": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "dev_mean": [
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.503612,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ]
+   ],
+   "base_mean": [
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ],
+    [
+     1.549032,
+     1.541398
+    ]
+   ]
+  },
+  "no memory, myopic, alpha=0.25, beta=1e-3": {
+   "tau": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "dev_mean": [
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.504701,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ]
+   ],
+   "base_mean": [
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ],
+    [
+     1.552396,
+     1.548276
+    ]
+   ]
   }
  },
  "timing": {
   "sessions_timed": 20,
-  "seconds_per_session": 1.419836,
-  "ns_per_period": 801.301727
+  "seconds_per_session": 0.113798,
+  "ns_per_period": 64.223169
  },
  "paper_reference": {
-  "delta_n2": 0.85,
-  "source": "Denicolo, FTC hearing slides presenting the paper (table 'More firms')",
-  "url": "https://www.ftc.gov/system/files/documents/public_events/1494697/2_vincenzo_denicolo.pdf"
+  "delta": 0.849,
+  "eq_on_path": 0.505,
+  "q_loss_path": 0.002,
+  "q_loss_all": 0.018,
+  "unprofitable": 0.936,
+  "source": "Calvano et al. (2020), AER 110(10), Table I; Calvano et al. (2020), online appendix, Table A5 (row n = 2; 'IC' is the share of sessions in which the deviation is unprofitable)"
  }
 }
