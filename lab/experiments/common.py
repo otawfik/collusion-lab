@@ -8,7 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ..session import Config, build_env, evaluate, impulse_response, run_sessions
+from ..session import (Config, build_env, evaluate, impulse_response, paper_equilibrium_check,
+                       run_sessions)
 from ..stats import summarise
 
 IRF_HORIZON = 20
@@ -86,8 +87,14 @@ def run_cell(cfg: Config, n_sessions, seed0, label, extra=None, irf=True):
     t = time.time()
     out = run_sessions(env, seeds)
     wall = time.time() - t
-    meta = {"converged_share": float(out["converged"].mean()),
+    conv = out["converged"]
+    meta = {"converged_share": float(conv.mean()),
             "periods_mean": float(out["periods"].mean()),
+            # period of the last strategy change: the session length without the stable
+            # window that ends it. This is what the authors' code reports as time to
+            # convergence. Converged sessions only.
+            "periods_to_last_change_mean": (float((out["periods"][conv] - cfg.conv_window).mean())
+                                            if conv.any() else None),
             "wall_seconds": round(wall, 2)}
     meta.update(extra or {})
     row, frame, paths, ev = score_policies(env, out["G"], out["last"], label, meta, irf)
@@ -95,6 +102,22 @@ def run_cell(cfg: Config, n_sessions, seed0, label, extra=None, irf=True):
     frame["periods"] = out["periods"]
     frame["converged"] = out["converged"].astype(int)
     return {"row": row, "frame": frame, "paths": paths, "env": env, "out": out, "ev": ev}
+
+
+def add_paper_equilibrium(res):
+    """Add the paper's equilibrium statistics to a run_cell result (row and session frame)."""
+    pe = paper_equilibrium_check(res["env"], res["out"]["G"], res["out"]["last"])
+    row, frame = res["row"], res["frame"]
+    path, every = pe["q_loss_path"].mean(axis=1), pe["q_loss_all"].mean(axis=1)
+    row.update(summarise(pe["eq_on_path"].astype(float), "eq_paper"))
+    row.update(summarise(pe["br_on_path"].any(axis=1).astype(float), "eq_paper_any_agent"))
+    row.update(summarise(path, "q_loss_path"))
+    row.update(summarise(every, "q_loss_all"))
+    row.update(summarise(pe["share_states_eq"], "share_states_eq"))
+    frame["eq_paper"] = pe["eq_on_path"].astype(int)
+    frame["q_loss_path"] = path
+    frame["q_loss_all"] = every
+    return pe
 
 
 def bench_dict(env):
