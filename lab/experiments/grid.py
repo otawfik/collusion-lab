@@ -19,21 +19,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .. import paper
 from ..session import Config, equilibrium_check
 from ..stats import summarise
-from .common import run_cell, write_results
+from .common import add_paper_equilibrium, run_cell, write_results
 
 NAME = "grid"
 ALPHAS = (0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25)
 BETAS = (2e-5, 1e-5, 4e-6, 2e-6, 1e-6, 5e-7, 2.5e-7)
 QUICK_ALPHAS = (0.05, 0.15, 0.25)
 QUICK_BETAS = (2e-5, 1e-5, 4e-6)
-MIDPOINT = (0.125, 1e-5)       # the cell with a convergence time quoted in the authors' slides
+MIDPOINT = (0.125, 1e-5)       # the cell for which the paper quotes a convergence time
 MAX_PERIODS = 60_000_000
-PAPER = {"midpoint_periods": 850_000, "delta_baseline": 0.85,
-         "source": "Denicolo, FTC hearing slides presenting the paper "
-                   "(slides 'Time to convergence' and 'More firms')",
-         "url": "https://www.ftc.gov/system/files/documents/public_events/1494697/2_vincenzo_denicolo.pdf"}
+PAPER = paper.GRID
 
 
 def cell_label(alpha, beta):
@@ -50,7 +48,8 @@ def run_one(alpha, beta, n_sessions, seed0):
     res = run_cell(cfg, n_sessions, seed0, cell_label(alpha, beta),
                    extra={"alpha": alpha, "beta": beta, "max_periods": MAX_PERIODS})
     row, frame = res["row"], res["frame"]
-    eq = equilibrium_check(res["env"], res["out"]["G"], res["out"]["last"])
+    add_paper_equilibrium(res)                 # the paper's one-step test (its Figure 2)
+    eq = equilibrium_check(res["env"], res["out"]["G"], res["out"]["last"])     # exact test
     row.update(summarise(eq["nash_on_path"].astype(float), "nash_on_path"))
     row.update(summarise(eq["loss_path"].mean(axis=1), "loss_path"))
     frame["nash_on_path"] = eq["nash_on_path"].astype(int)
@@ -91,5 +90,9 @@ def run(out_dir, quick=False):
         write_results(out, NAME, payload, pd.concat(frames, ignore_index=True))
     by = {(r["alpha"], r["beta"]): r["delta_mean"] for r in rows}
     payload["delta_range"] = [float(np.min(list(by.values()))), float(np.max(list(by.values())))]
+    for key in ("eq_paper_mean", "q_loss_path_mean", "nash_on_path_mean"):
+        vals = [r[key] for r in rows if r.get(key) is not None]
+        if vals:
+            payload[key.replace("_mean", "_range")] = [float(np.min(vals)), float(np.max(vals))]
     write_results(out, NAME, payload, pd.concat(frames, ignore_index=True))
     return payload

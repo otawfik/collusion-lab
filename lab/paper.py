@@ -2,9 +2,10 @@
 
 Sources, all read directly:
   PAPER     "Artificial Intelligence, Algorithmic Pricing, and Collusion", American Economic
-            Review 110(10), 2020, 3267-3297, doi:10.1257/aer.20190623. Section and table
-            numbers are those of the published article; the text was read in the authors'
-            accepted manuscript, https://hdl.handle.net/11585/773828 (same tables).
+            Review 110(10), 2020, 3267-3297, doi:10.1257/aer.20190623. Read in the authors'
+            accepted manuscript, https://hdl.handle.net/11585/773828; section numbers
+            below are that manuscript's (3 Outcomes, 4 Anatomy of collusion), table and
+            figure numbers are the same in both.
   APPENDIX  Online appendix, https://www.aeaweb.org/doi/10.1257/aer.20190623.appx
   PACKAGE   The authors' replication package (Fortran and R), openICPSR project 119462,
             doi:10.3886/E119462V1. File names below are paths inside that package.
@@ -51,22 +52,22 @@ NFIRMS = {
 }
 NFIRMS_SOURCE = f"{APPENDIX}, Table A5"
 
-# Grid of alpha and beta (100 x 100 cells, 1,000 sessions each). Section III of the paper.
+# Grid of alpha and beta (100 x 100 cells, 1,000 sessions each). Section 3 of the paper.
 GRID = {
     "midpoint_periods": 850_000,
-    "midpoint_periods_source": f"{PAPER}, Section III.B: 'with alpha = 0.125 and beta = 1e-5 (the "
+    "midpoint_periods_source": f"{PAPER}, Section 3.2: 'with alpha = 0.125 and beta = 1e-5 (the "
                                "mid-point of the grid) convergence is achieved on average after "
                                "850,000 periods'. The package records the period of the last "
                                "strategy change, i.e. it leaves out the 100,000 stable periods "
                                "that end a session (LearningSimulation.f90, timeToConvergence)",
     "delta_range": (0.70, 0.90),
-    "delta_range_source": f"{PAPER}, Section III.C: 'Over our grid, Delta ranges from 70% to 90%'",
+    "delta_range_source": f"{PAPER}, Section 3.3: 'Over our grid, Delta ranges from 70% to 90%'",
     "q_loss_path_max": 0.012,
-    "q_loss_path_source": f"{PAPER}, Section III.D: 'Most often, the Q-loss is below 0.5%, and in no "
+    "q_loss_path_source": f"{PAPER}, Section 3.4: 'Most often, the Q-loss is below 0.5%, and in no "
                           "point of the grid does it exceed 1.2%'",
 }
 
-# Settings in which collusion cannot be an equilibrium. Section IV.A and appendix A4.1.
+# Settings in which collusion cannot be an equilibrium. Section 4.1 and appendix A4.1.
 CONTROLS = {
     "memoryless": {
         "delta": 0.185, "eq_on_path": 0.273, "q_loss_all": 0.013,
@@ -84,20 +85,24 @@ CONTROLS = {
     },
     "myopic_0.35": {
         "delta": 0.16,
-        "source": f"{PAPER}, Section IV.A: 'when delta = 0.35 it has already dropped from over 80% "
+        "source": f"{PAPER}, Section 4.1: 'when delta = 0.35 it has already dropped from over 80% "
                   "to a modest 16%'",
     },
     "myopic_0": {
-        "delta": None,
-        "source": f"{PAPER}, Section IV.A and Figure 3: below delta = 0.35 'the average profit gain "
+        "delta": 0.21,
+        "source": f"{PAPER}, Section 4.1 and Figure 3: below delta = 0.35 'the average profit gain "
                   "turns back up as delta decreases further ... At any rate, the profit gain remains "
-                  "small'. No number is given for delta = 0",
+                  "small'. The text gives no number for delta = 0. 0.21 is read from the figure as "
+                  "shipped in the package (AER_paper_Rscripts/figure_3/figure_3.pdf, a vector file): "
+                  "the curve starts at y = 89.43 on an axis with 0.2 at y = 87.20 and 0.4 at "
+                  "y = 123.79, which is 0.212. Read the same way the curve gives 0.165 at "
+                  "delta = 0.35 and 0.849 at delta = 0.95, the two values the paper states in words",
     },
     "discretisation": f"{PAPER}, footnote 17: Delta is about -2% if the Nash price is approximated "
                       "from below on the 15-point grid and about 12% if from above",
 }
 
-# How the paper tests for equilibrium (Section III.D), as implemented in the package.
+# How the paper tests for equilibrium (Section 3.4), as implemented in the package.
 EQUILIBRIUM_TEST = (
     "For each agent the 'true' Q-matrix is computed 'under the assumption that the rival uses his "
     "limit strategy'; the package (QL_routines.f90, computeQCell) evaluates each cell as: play "
