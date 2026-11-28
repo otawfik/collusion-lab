@@ -98,6 +98,14 @@ def main(argv=None):
                                ci(r, "nash_on_path", pct=True), ci(r, "nash_all", pct=True),
                                pct1(r, "loss_path"), ci(r, "share_optimal", pct=True)] for r in eq]))
             out.append("\nThe paper's test: " + p["equilibrium_test"])
+            out.append("\nIf firm 0 switches for good to its exact best response and the rival keeps its "
+                       "learned strategy\n")
+            out.append(table(["agents", "sessions", "play leaves the learned path",
+                              "firm 0's long-run profit", "rival's long-run profit",
+                              "median periods until play settles"],
+                             [[r["label"], r["n_sessions"], ci(r, "br_leaves_path", pct=True),
+                               ci(r, "br_own_profit_pct", 1) + " %", ci(r, "br_rival_profit_pct", 1) + " %",
+                               f"{r['br_periods_to_settle_median']:.0f}"] for r in eq if "br_leaves_path_mean" in r]))
         t1 = p.get("table_I")
         if t1:
             names = (("frequency", "share of sessions"), ("delta_mean", "Δ, mean"), ("delta_sd", "Δ, s.d."),

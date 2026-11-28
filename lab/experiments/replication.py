@@ -22,7 +22,7 @@ import pandas as pd
 
 from ..qlearn import initial_q, learn
 from .. import paper
-from ..session import Config, build_env, equilibrium_check
+from ..session import Config, best_response_play, build_env, equilibrium_check
 from ..stats import summarise
 from .common import add_paper_equilibrium, bench_dict, run_cell, write_results
 
@@ -109,6 +109,17 @@ def run(out_dir, quick=False):
                                               if (~eq["nash_on_path"]).any() else None)
             res["frame"]["nash_on_path"] = eq["nash_on_path"].astype(int)
             res["frame"]["loss_path"] = loss
+            # firm 0 switches to its exact best response for good; the rival does not adapt
+            bp = best_response_play(res["env"], res["out"]["G"], res["out"]["last"])
+            own = 100.0 * (bp["own_profit"] / bp["own_profit_learned"] - 1.0)
+            riv = 100.0 * (bp["rival_profit"] / bp["rival_profit_learned"] - 1.0)
+            row.update(summarise(own, "br_own_profit_pct"))
+            row.update(summarise(riv, "br_rival_profit_pct"))
+            row.update(summarise((~bp["same_path"]).astype(float), "br_leaves_path"))
+            row["br_periods_to_settle_median"] = float(np.median(bp["periods_to_settle"]))
+            res["frame"]["br_own_profit_pct"] = own
+            res["frame"]["br_rival_profit_pct"] = riv
+            res["frame"]["br_leaves_path"] = (~bp["same_path"]).astype(int)
         if label == "baseline":
             env0 = res["env"]
             f = res["frame"]
