@@ -77,8 +77,9 @@ def grid(d, out):
     by = {(r["alpha"], r["beta"]): r for r in p["rows"]}
     panels = (("delta_mean", "Profit gain Δ", "{:.2f}", 0.5, 1.0),
               ("unprofitable_mean", "Share of sessions where undercutting\nis punished into a loss", "{:.2f}", 0.0, 1.0),
-              ("nash_on_path_mean", "Share of sessions where both strategies\nare best responses on the path", "{:.2f}", 0.0, 1.0))
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.6), sharey=True)
+              ("eq_paper_mean", "Share of sessions in equilibrium on the path\n(paper's one-step test)", "{:.2f}", 0.0, 1.0),
+              ("nash_on_path_mean", "Same, exact best-response test", "{:.2f}", 0.0, 1.0))
+    fig, axes = plt.subplots(1, 4, figsize=(17.5, 4.6), sharey=True)
     for ax, (key, title, fmt, lo, hi) in zip(axes, panels):
         Z = np.array([[by[(a, b)][key] if (a, b) in by else np.nan for b in betas] for a in alphas])
         ax.imshow(Z, cmap="Blues", vmin=lo, vmax=hi, aspect="auto", origin="lower")
@@ -112,7 +113,7 @@ def nfirms(d, out):
         ax.errorbar(k, m, yerr=e, fmt="o", color=BLUE, ms=8, capsize=4,
                     label="this repo, 95% CI" if k == 0 else None)
         ax.plot(k + 0.18, r["paper_delta"], "D", color=ORANGE, ms=7,
-                label="Calvano et al. (as presented in their slides)" if k == 0 else None)
+                label="Calvano et al., online appendix, Table A5" if k == 0 else None)
     ax.set_xticks(range(len(p["rows"])),
                   [f"{r['label']}\n({r['n_sessions']} sessions)" for r in p["rows"]])
     ax.set(ylim=(0, 1), ylabel="profit gain Δ", title="Profit gain by number of firms")
