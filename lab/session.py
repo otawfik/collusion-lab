@@ -368,6 +368,10 @@ def _eq_many(G_all, last, EPI, m, delta, tol, max_iter):
 def equilibrium_check(env: Env, G, last, tol=1e-12, max_iter=5000, eps=1e-8):
     """Test whether learned strategy profiles are Nash equilibria of the repeated game.
 
+    This is the exact test: each agent's strategy is compared with the best of all
+    strategies against the rivals' frozen strategies. The paper's own test is weaker
+    (see `paper_equilibrium_check`); the two agree only when every state is checked.
+
     Strategies are restricted to one-period memory, which is without loss for a best
     response to one-period-memory rivals. Per session:
       loss_path      (sessions, n) relative value lost on the limit cycle by not playing
@@ -383,3 +387,128 @@ def equilibrium_check(env: Env, G, last, tol=1e-12, max_iter=5000, eps=1e-8):
                           env.cfg.delta, tol, max_iter)
     return {"loss_path": lp, "loss_max": lm, "share_optimal": so,
             "nash_on_path": (lp < eps).all(axis=1), "nash_all": (lm < eps).all(axis=1)}
+
+
+# ------------------------------------------------- equilibrium check, the paper's definition
+@njit(cache=True)
+def _paper_eq_one(G, last, EPI, m, delta, tol, max_iter, eps):
+    """One-step deviation test of Calvano et al. (2020), Section 3.4, for one session.
+
+    The "true" Q-matrix of agent i has cells
+
+        Q_i(s, a) = pi_i(a, rivals' prices in s) + delta * V_i(next state),
+
+    where V_i is i's discounted profit when every agent, i included, follows its learned
+    strategy from then on. Agent i is "best responding" in s if its learned price attains
+    max_a Q_i(s, a); its Q-loss in s is (max - Q_i(s, learned price)) / |max|.
+
+    Returns per agent: mean Q-loss over the states of the limit cycle, over all states
+    and over the states off the cycle; whether it best responds in every cycle state and
+    in every state; and, for the session, the share of all states in which every agent
+    best responds.
+    """
+    n, S = G.shape
+    pw = np.ones(n, dtype=np.int64)
+    for i in range(1, n):
+        pw[i] = pw[i - 1] * m
+    nxt = np.empty(S, dtype=np.int64)        # joint action played in state s
+    to = np.empty(S, dtype=np.int64)         # state that follows state s
+    for s in range(S):
+        nxt[s] = _step(G, s, m)
+        to[s] = nxt[s] if S > 1 else 0
+    cyc = limit_cycle(G, last, m)
+    on = np.zeros(S, dtype=np.bool_)
+    for t in range(cyc.shape[0]):
+        on[cyc[t] if S > 1 else 0] = True
+    n_on = on.sum()
+    loss_path = np.zeros(n)
+    loss_all = np.zeros(n)
+    loss_off = np.zeros(n)
+    br_path = np.ones(n, dtype=np.bool_)
+    br_all = np.ones(n, dtype=np.bool_)
+    all_br = np.ones(S, dtype=np.bool_)
+    v = np.zeros(S)
+    new = np.empty(S)
+    for i in range(n):
+        v[:] = 0.0
+        for _ in range(max_iter):
+            diff = 0.0
+            for s in range(S):
+                new[s] = EPI[nxt[s], i] + delta * v[to[s]]
+                d = abs(new[s] - v[s])
+                if d > diff:
+                    diff = d
+            v[:] = new
+            if diff < tol:
+                break
+        for s in range(S):
+            base = nxt[s] - G[i, s] * pw[i]
+            best = -1e300
+            for a in range(m):
+                j = base + a * pw[i]
+                q = EPI[j, i] + delta * v[j if S > 1 else 0]
+                if q > best:
+                    best = q
+            gap = (best - v[s]) / abs(best)      # v[s] is Q_i(s, learned price)
+            loss_all[i] += gap / S
+            if on[s]:
+                loss_path[i] += gap / n_on
+            elif S > n_on:
+                loss_off[i] += gap / (S - n_on)
+            if gap > eps:
+                br_all[i] = False
+                all_br[s] = False
+                if on[s]:
+                    br_path[i] = False
+    return loss_path, loss_all, loss_off, br_path, br_all, all_br.sum() / S
+
+
+@njit(parallel=True, cache=True)
+def _paper_eq_many(G_all, last, EPI, m, delta, tol, max_iter, eps):
+    n_sess, n, S = G_all.shape
+    loss_path = np.empty((n_sess, n))
+    loss_all = np.empty((n_sess, n))
+    loss_off = np.empty((n_sess, n))
+    br_path = np.empty((n_sess, n), dtype=np.bool_)
+    br_all = np.empty((n_sess, n), dtype=np.bool_)
+    share = np.empty(n_sess)
+    for k in prange(n_sess):
+        a, b, c, d, e, f = _paper_eq_one(G_all[k].astype(np.int64), last[k], EPI, m, delta,
+                                         tol, max_iter, eps)
+        loss_path[k] = a
+        loss_all[k] = b
+        loss_off[k] = c
+        br_path[k] = d
+        br_all[k] = e
+        share[k] = f
+    return loss_path, loss_all, loss_off, br_path, br_all, share
+
+
+def paper_equilibrium_check(env: Env, G, last, tol=1e-13, max_iter=5000, eps=1e-10):
+    """Equilibrium play as Calvano et al. (2020) measure it (Section 3.4 and Table I).
+
+    A one-step test: in each state, would an agent gain by charging a different price
+    once and then going back to its own learned strategy, with the rivals following
+    theirs throughout? Per session:
+      eq_on_path     no agent gains from a one-step deviation in any state of the limit
+                     cycle (the paper's "Nash equilibrium", Figure 2 and Table I)
+      eq_all         the same in every state. By the one-shot deviation principle this is
+                     equivalent to `equilibrium_check`'s nash_all
+      br_on_path     (sessions, n) the on-path condition agent by agent
+      q_loss_path    (sessions, n) mean Q-loss over the cycle states
+      q_loss_all     (sessions, n) mean Q-loss over all states
+      q_loss_off     (sessions, n) mean Q-loss over the states off the cycle
+      share_states_eq  share of all states in which every agent best responds
+
+    On the path the test is necessary for a Nash equilibrium but not sufficient: it does
+    not try deviations that last more than one period, such as undercutting and then
+    not taking part in one's own punishment. `equilibrium_check` does.
+
+    Works for any number of firms and for memoryless agents (a single state). `eps` is
+    the relative gap below which a price counts as attaining the maximum; the authors'
+    code compares for exact equality.
+    """
+    lp, la, lo, bp, ba, sh = _paper_eq_many(np.asarray(G), np.asarray(last, dtype=np.int64),
+                                            env.EPI, env.m, env.cfg.delta, tol, max_iter, eps)
+    return {"q_loss_path": lp, "q_loss_all": la, "q_loss_off": lo, "br_on_path": bp,
+            "eq_on_path": bp.all(axis=1), "eq_all": ba.all(axis=1), "share_states_eq": sh}
